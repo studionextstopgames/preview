@@ -383,8 +383,6 @@ div.dm{cursor:default}
 .tk i{font-style:normal;font-size:12.5px;line-height:1.2;color:var(--muted)}
 .tk.used{opacity:.22}
 .tk[disabled]{cursor:default}
-.diffseg button[aria-pressed="true"][data-diff="0"]{background:var(--green);border-color:var(--green);color:var(--on-line)}
-.diffseg button[aria-pressed="true"][data-diff="2"]{background:var(--red);border-color:var(--red);color:var(--on-line)}
 .pcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pc{display:flex;flex-direction:column;gap:4px;min-width:0;border:1.5px solid var(--hair);border-radius:12px;padding:5px;background:var(--surface);text-align:left}
 .pc canvas{border-radius:8px}
@@ -700,7 +698,6 @@ body.wait main,body.wait .tabs{opacity:0;transition:none}
 .seg button[aria-pressed="true"]{background:var(--segon);color:var(--ink);border-color:transparent;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
 .seg.seg3 button{min-height:52px}
 .seg.seg3 button small{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
-.diffseg button[aria-pressed="true"][data-diff="0"],.diffseg button[aria-pressed="true"][data-diff="2"]{color:#fff}
 .areaseg{margin:0 0 16px}
 #netSeg{display:none}
 .spd{background:var(--soft);border-radius:999px;padding:2px;gap:0;align-self:center}
@@ -1190,7 +1187,7 @@ const toneGlyph = (t, cls) => `<svg class="${cls || ""}" viewBox="0 0 54 38" ari
 
 /* ---------- state ---------- */
 const KEY = "mandarin-metro-v1";
-const fresh = () => ({v:3, xp:0, stars:{}, best:{}, plays:{}, intro:{}, srs:{}, conf:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], days:{}, streak:{n:0, last:0}, goal:200, badges:{}, sfx:true, lead:2, tick:true, auto:false, py:0, path:"t", net:"1", diff:1, crown:{}, trip:true, drill:{}, story:{}, sroute:"tw", fact:0, area:"metro", rpg:{sp:{}, wxp:{sword:0, bow:0, staff:0, brush:0}, wins:0, world:"temple"}, eggs:{}, answered:0, updated:0});
+const fresh = () => ({v:4, xp:0, stars:{}, best:{}, plays:{}, intro:{}, srs:{}, conf:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]], days:{}, streak:{n:0, last:0}, goal:200, badges:{}, sfx:true, lead:2, tick:true, auto:false, py:0, path:"t", net:"1", help:false, crown:{}, trip:true, drill:{}, story:{}, sroute:"tw", fact:0, area:"metro", rpg:{sp:{}, wxp:{sword:0, bow:0, staff:0, brush:0}, wins:0, world:"temple"}, eggs:{}, answered:0, updated:0});
 function starsFor(acc, boss){ return boss ? (acc >= .93 ? 3 : acc >= .85 ? 2 : 0) : (acc >= .9 ? 3 : acc >= .8 ? 2 : acc >= .7 ? 1 : 0); }
 function migrate(s){
   const hadRpg = !!s.rpg;
@@ -1205,6 +1202,7 @@ function migrate(s){
     if (!s.rpg.wxp.brush) s.rpg.wxp.brush = sum(p => p[0] === "c" || p[0] === "h" || p[0] === "x");
     s.v = 3;
   }
+  if (s.v < 4) { s.help = s.diff === 0; delete s.diff; s.v = 4; }   // v4: Easy, Normal and Hard are gone; whoever played on Easy keeps its help as a setting
   return s;
 }
 let state = fresh();
@@ -1239,7 +1237,7 @@ async function pushLog(){
 }
 function exportLog(){
   return JSON.stringify({app:"mandarin-metro", version:"9.0", exported:new Date().toISOString(), dev:LOG.dev, ua:navigator.userAgent, screen:[innerWidth, innerHeight, devicePixelRatio || 1], cloud:!!cloud,
-    state:{v:state.v, xp:state.xp, stars:state.stars, best:state.best, plays:state.plays, conf:state.conf, days:state.days, streak:state.streak, goal:state.goal, lead:state.lead, auto:state.auto, answered:state.answered, diff:state.diff, crown:state.crown, drill:state.drill, story:state.story, facts:state.fact, zone:zoneNow(), city:state.city ? {fares:Math.round(state.city.bal), earned:Math.round(state.city.tot || 0), levels:state.city.lv, depot:state.city.up, passed:state.city.pass, from:state.city.src, passengers:Math.round(cityRidersMax()), memory:Math.round(citySpeed(today()) * 100), words:cityWordsKnown()} : null, counts:state.cnt || null, medals:medalCount(), rank:rankName(rankNow()), score:Math.round(rankScore() * 10) / 10},
+    state:{v:state.v, xp:state.xp, stars:state.stars, best:state.best, plays:state.plays, conf:state.conf, days:state.days, streak:state.streak, goal:state.goal, lead:state.lead, auto:state.auto, answered:state.answered, help:helpOn(), crown:state.crown, drill:state.drill, story:state.story, facts:state.fact, zone:zoneNow(), city:state.city ? {fares:Math.round(state.city.bal), earned:Math.round(state.city.tot || 0), levels:state.city.lv, depot:state.city.up, passed:state.city.pass, from:state.city.src, passengers:Math.round(cityRidersMax()), memory:Math.round(citySpeed(today()) * 100), words:cityWordsKnown()} : null, counts:state.cnt || null, medals:medalCount(), rank:rankName(rankNow()), score:Math.round(rankScore() * 10) / 10},
     weak:Object.keys(state.srs).filter(k => state.srs[k][0] <= 1),
     fields:{a:"t,ride,key,ok,given,ms,replays,rate,retry,hint", k:"t,perk,level", g:"t,egg", s:"t,ride,n,difficulty", e:"t,ride,ok,n,xp,stars,sec", q:"t,ride,index", l:"t,station", au:"t,path,stateBefore,resumeMs,sampleRate,baseLatencyMs,outputLatencyMs,leadMs,tick", o:"t,dev,ua,w,h,dpr,appVersion", rk:"t,rankIndex,score", z:"t,zoneOpened", cb:"t,landmark,level,faresLeft", cu:"t,upgrade,level,faresLeft", cl:"t,lanternsToday", cw:"t,wish,faresLeft", ct:"t,sold,missed,bestCombo,fares", ys:"t,story,reread,knownPct,newWords", yg:"t,story,rightFirst,plays,slow", yr:"t,story,sec,lookedUp,pinyin1+english2+slow4,plays", yp:"t,story,linesSpoken,lines", x:"t,message"},
     log:LOG.ev});
@@ -1976,11 +1974,10 @@ function openStation(id){
     <h3>${esc(id === "m1" ? PAL + "'s phrasebook" : name)}</h3>
     <span class="linetag sub"><i class="dot" style="background:${L.c}"></i>${esc(L.name)}, station ${esc(s.code)}</span><p>${esc(s.d)}</p>
     ${open ? `<div class="kv"><div><b>${stars(starsOf(id))}</b><span>${id === "boss" || id === "hx" ? "pass from 85%" : "from 70%, 80%, 90%"}${state.crown[id] ? ". Crowned on Hard." : ""}</span></div><div><b class="num">${state.best[id] !== undefined ? pct(state.best[id]) + "%" : "–"}</b><span>Best score in ${state.plays[id] || 0} rides</span></div></div>
-    ${diffSeg()}
     <div class="btnrow"><button class="btn solid" id="shStart">${state.plays[id] ? "Ride again" : "Start ride"}</button>${lessonOf(id) ? `<button class="btn line" id="shLesson">Lesson</button>` : ""}</div>`
     : `<p><b style="color:var(--ink)">Locked.</b> ${esc(lockWhy(id))}</p>`}
     <button class="btn line" id="shClose">Close</button></div></div>`;
-  mountScenes(ov); bindDiff(ov);
+  mountScenes(ov);
   $("scrim").onclick = e => { if (e.target.id === "scrim") { ov.innerHTML = ""; } };
   $("shClose").onclick = () => { ov.innerHTML = ""; };
   if (open) {
@@ -2049,11 +2046,11 @@ function startRide(id, rpg){
   else if (id.indexOf("drill:") === 0) { qs = drillQs(id.slice(6)); if (qs.length < 3) return toast(DRILL[id.slice(6)].city ? "<b>Nothing to ask yet</b><br>A few more words first." : "<b>Not enough characters yet</b><br>Collect a few more and this drill opens."); }
   else if (rpg) { qs = fightQs(rpg.room); packs = rpg.room.boss ? BOSSPACKS[id] : SID[id].packs; }
   else { qs = build(id); packs = SID[id].packs; }
-  applyDiff(qs, id === "boss" || id === "hx");
+  if (rpg && rpg.adv) applyAdv(qs); else applyHelp(qs, id === "boss" || id === "hx");
   const keys = []; qs.forEach(q => { q.audio.forEach(k => keys.push(k)); (q.cmp || []).forEach(k => keys.push(k)); (q.aux || []).forEach(k => keys.push(k)); });
   loadThen(packs, keys, () => {
     ride = {id, qs, i:0, n:qs.length, ok:0, xp:0, combo:0, maxCombo:0, marks:[], wrong:[], boss:id === "boss" || id === "hx", review:id === "review" || id.indexOf("drill:") === 0, drill:id.indexOf("drill:") === 0 ? id.slice(6) : null, lvl0:levelOf(state.xp), t0:Date.now(), rpg:rpg || null, lid:(rpg ? "rpg:" : "") + id};
-    cityRideStart(ride); logEv(["s", now(), ride.lid, qs.length, diffOf()]); Aud.diag = true;
+    cityRideStart(ride); logEv(["s", now(), ride.lid, qs.length, rpg && rpg.adv ? 2 : helpOn() ? 0 : 1]); Aud.diag = true;
     drawQ();
   }, qs.some(q => q.type === "write"), rpg ? null : tripFor(id));
 }
@@ -2071,7 +2068,7 @@ function graphSvg(q){
 const bigZh = (t, hans) => `<div class="bigzh${hans ? " zs" : ""}" lang="${hans ? "zh-Hans" : "zh-Hant"}"${[...t].length >= 4 ? ` style="font-size:${[...t].length >= 8 ? 34 : [...t].length >= 6 ? 44 : 58}px"` : ""}>${esc(t)}</div>`;
 function drawQ(){
   const r = ride; if (r.rpg && (r.rpg.won || r.rpg.lost)) return finishRide();
-  if (r.rpg && !r.qs[r.i]) applyDiff(fightQs(r.rpg.room).slice(0, 6)).forEach(x => r.qs.push(x));
+  if (r.rpg && !r.qs[r.i]) (r.rpg.adv ? applyAdv : applyHelp)(fightQs(r.rpg.room).slice(0, 6)).forEach(x => r.qs.push(x));
   const q = r.qs[r.i]; if (!q) return finishRide();
   const head = rideName(r);
   let stage = "", answers = "";
@@ -2148,7 +2145,7 @@ function answer(q, ok, a){
   if (!q.retry) {
     r.marks[r.i] = ok; if (ok) r.ok++;
     r.combo = ok ? r.combo + 1 : 0; r.maxCombo = Math.max(r.maxCombo, r.combo);
-    gain = Math.round((ok ? (r.combo >= 10 ? 20 : r.combo >= 6 ? 15 : r.combo >= 3 ? 12 : 10) : 0) * DIFF[diffOf()].xp);
+    gain = Math.round((ok ? (r.combo >= 10 ? 20 : r.combo >= 6 ? 15 : r.combo >= 3 ? 12 : 10) : 0) * (r.rpg && r.rpg.adv ? ADV.xp : 1));
     if (q.type === "pairs") q.left.forEach(c => srsUpdate(homeKey(c), !!(q.found && q.found[c]) && !(q.missed && q.missed[c]))); else srsUpdate(q.key, ok);
     state.answered++;
     if (q.type === "tone" && a.pick > 0) state.conf[q.tone - 1][a.pick - 1]++;
@@ -2226,8 +2223,7 @@ const BADGES = [
   ["loop", "Around the island", "All eight stops of the island loop", () => C.loop.order.every(h => starsOf(h) > 0)],
   ["hx", "Level 2 passed", "Exam at Taipei 101 with 85% or more", () => starsOf("hx") > 0],
   ["storm", "Typhoon tamer", "Defeated the Typhoon over Taipei 101", () => starsOf("xboss") > 0],
-  ["crown1", "First crown", "Cleared a station on Hard", () => Object.keys(state.crown).length > 0],
-  ["crown10", "Ten crowns", "Cleared ten stations on Hard", () => Object.keys(state.crown).length >= 10],
+  ["crown1", "First crown", "Beat a boss in the advanced fight", () => Object.keys(state.crown).length > 0],
   ["xp1k", "1000 XP", "Collected a thousand XP", () => state.xp >= 1000],
   ["egg1", "Secret stop", "Found the hidden stop", () => !!state.eggs.stop, true],
   ["egg2", "Red moon", "Turned the moon red", () => !!state.eggs.moon, true],
@@ -2242,7 +2238,7 @@ function finishRide(){
     st = g && g.lost ? 0 : Math.max(g && g.won ? 1 : 0, starsFor(acc, r.boss));
     const prev = starsOf(r.id); newStars = Math.max(0, st - prev);
     if (st > prev) state.stars[r.id] = st;
-    if (diffOf() === 2 && st > 0) state.crown[r.id] = Math.max(state.crown[r.id] || 0, st);
+    if (g && g.adv && g.won) state.crown[r.id] = Math.max(state.crown[r.id] || 0, st);
     state.best[r.id] = Math.max(state.best[r.id] || 0, acc); state.plays[r.id] = (state.plays[r.id] || 0) + 1;
   }
   if (r.drill) { const d = state.drill[r.drill] = state.drill[r.drill] || {n:0, best:0}; d.n++; d.best = Math.max(d.best || 0, acc); }
@@ -2250,7 +2246,7 @@ function finishRide(){
   if (newStars) bonus.push([newStars + (newStars === 1 ? " new star" : " new stars"), 25 * newStars]);
   if (r.boss && st && newStars === st) bonus.push(["Exam passed", 200]);
   if (acc === 1 && !r.review) bonus.push(["No mistakes", 30]);
-  if (diffOf() === 2 && st > 0 && !r.review) bonus.push(["Hard mode", 30]);
+  if (g && g.adv && g.won) bonus.push(["Advanced fight", 30]);
   bonus.forEach(b => { addXp(b[1]); r.xp += b[1]; });
   if (state.streak.last !== t) { state.streak.n = state.streak.last === t - 1 ? state.streak.n + 1 : 1; state.streak.last = t; }
   let extra = syFinish(r, st, t);
@@ -2290,7 +2286,7 @@ function finishRide(){
   if (up || rkUp || zUp) setTimeout(() => { if (ride === r) Aud.sfx("level"); }, 900);
   if (up || rkUp || zUp || (newStars && st === 3)) setTimeout(() => { if (ride === r) confetti(); }, 500);
   const xe = $("rsXp"), x0 = performance.now(); if (xe && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) (function tick(t){ const k = Math.min(1, (t - x0) / 800); xe.textContent = "+" + Math.round(r.xp * (1 - Math.pow(1 - k, 3))) + " XP"; if (k < 1 && ride === r) requestAnimationFrame(tick); })(x0);
-  if ($("rsAgain")) $("rsAgain").onclick = () => g ? startFight(g.w, g.ri) : startRide(r.id);
+  if ($("rsAgain")) $("rsAgain").onclick = () => g ? startFight(g.w, g.ri, g.adv) : startRide(r.id);
   if ($("rsNext")) $("rsNext").onclick = () => { ride = null; ov.innerHTML = ""; renderHome(); startStop(nid); };
 }
 
@@ -2316,7 +2312,7 @@ function renderStats(){
       <div class="stack">${total ? `<b style="width:${boxes[0] / total * 100}%;background:var(--red)"></b><b style="width:${boxes[1] / total * 100}%;background:var(--gold)"></b><b style="width:${boxes[2] / total * 100}%;background:var(--green)"></b>` : ""}</div>
       <div class="legend"><span><i class="dot" style="background:var(--red)"></i>new ${boxes[0]}</span><span><i class="dot" style="background:var(--gold)"></i>building ${boxes[1]}</span><span><i class="dot" style="background:var(--green)"></i>solid ${boxes[2]}</span></div></div>
     <div class="sec"><h2>Settings</h2>
-      <div class="set"><label for="setDiff">Difficulty</label><select id="setDiff">${DIFF.map((d, i) => `<option value="${i}"${i === diffOf() ? " selected" : ""}>${d.name}</option>`).join("")}</select></div>
+      <div class="set"><label for="setHelp">Beginner help: reading shown, one option fewer</label><select id="setHelp"><option value="0"${helpOn() ? "" : " selected"}>Off</option><option value="1"${helpOn() ? " selected" : ""}>On</option></select></div>
       <div class="set"><label for="setTrip">Train ride between stops</label><select id="setTrip"><option value="1"${state.trip !== false ? " selected" : ""}>On</option><option value="0"${state.trip === false ? " selected" : ""}>Off</option></select></div>
       <div class="set"><label for="setGoal">Daily goal</label><select id="setGoal">${[...new Set([200, 400, 700, 1000, state.goal])].sort((a, b) => a - b).map(g => `<option value="${g}"${g === state.goal ? " selected" : ""}>${g} XP</option>`).join("")}</select></div>
       <div class="set"><label for="setSfx">Answer sound</label><select id="setSfx"><option value="1"${state.sfx ? " selected" : ""}>On</option><option value="0"${state.sfx ? "" : " selected"}>Off</option></select></div>
@@ -2330,7 +2326,7 @@ function renderStats(){
     <div class="sec"><h2>Training log</h2><p>${LOG.ev.length} events on this device. Every answer is stored with response time, replays and audio diagnostics. ${cloud ? "The log is also saved to your account, where Claude can analyse it directly." : "Copy it and paste it into the chat."}</p>
       <div class="btnrow"><button class="btn line" id="logCopy">Copy log</button></div><p class="note" id="logMsg" role="status"></p><textarea class="logbox hide" id="logBox" readonly aria-label="Training log as text"></textarea></div>
     <div class="sec"><h2>Sources</h2><p class="note">Stroke data: Make Me a Hanzi (Arphic Public License), drawn with Hanzi Writer. Traditional and simplified forms were checked against OpenCC (Apache 2.0), readings against pypinyin. The coastline of the world map is from Natural Earth (public domain). Typefaces: Noto Sans, Noto Serif and LXGW WenKai (SIL Open Font License). Syllables: Chen Wang. Words: Yue Tan (Shtooka project). Both from the audio-cmn collection by Hugo Lopez, licence CC BY-SA. The speakers use mainland Standard Mandarin. The tones are the same in Taiwan, and the Taiwan accent station explains the accent. The lines of the stories are spoken by a synthetic voice, Kokoro v1.1-zh (Apache 2.0) run with sherpa-onnx, in mainland Standard Mandarin on both routes. 52 of the 84 words of the city are spoken by the same voice. Every clip was checked by a speech recogniser, not by a human ear. The slow versions are the same clips stretched at the same pitch. Pitch curves were measured from the recordings, and the shifted voices come from faster or slower playback.</p></div>`;
-  $("setDiff").onchange = e => { state.diff = +e.target.value; saveLocal(); pushCloud(); };
+  $("setHelp").onchange = e => { state.help = e.target.value === "1"; saveLocal(); pushCloud(); };
   $("setTrip").onchange = e => { state.trip = e.target.value === "1"; saveLocal(); pushCloud(); };
   $("setGoal").onchange = e => { state.goal = +e.target.value; saveLocal(); pushCloud(); renderStats(); };
   $("setSfx").onchange = e => { state.sfx = e.target.value === "1"; saveLocal(); pushCloud(); };
@@ -2581,10 +2577,10 @@ function fightQs(room){
   return shuffle(q).filter(Boolean);
 }
 function requeue(r, c){ if (r.rpg) r.qs.splice(Math.min(r.qs.length, r.i + 3), 0, c); else r.qs.push(c); }
-function startFight(w, ri){
-  const room = ROOMS[w][ri], maxHp = heartsNow();
-  const foes = room.foes.map(f => { const hp = Math.round((room.boss ? (w === "temple" ? 220 : 200) : Math.min(55, 30 + 5 * ri)) * [.8, 1, 1.3][diffOf()]); return {id:f, name:FOES[f].name, hp, max:hp}; });
-  startRide(room.sid, {w, ri, room, weapon:WORLD[w].weapon, hp:maxHp, maxHp, foes, ei:0, asked:0, uses:{gehoer:perk("gehoer"), fuehler:perk("fuehler"), echo:perk("echo"), phrase:perk("phrase")}, shield:perk("shield"), fx:null, dead:null, won:false, lost:false});
+function startFight(w, ri, adv){
+  const room = ROOMS[w][ri]; adv = !!adv && !!room.boss && starsOf(room.sid) > 0; const maxHp = heartsNow(adv);
+  const foes = room.foes.map(f => { const hp = Math.round((room.boss ? (w === "temple" ? 220 : 200) : Math.min(55, 30 + 5 * ri)) * (adv ? ADV.hp : 1)); return {id:f, name:FOES[f].name, hp, max:hp}; });
+  startRide(room.sid, {w, ri, room, adv, weapon:WORLD[w].weapon, hp:maxHp, maxHp, foes, ei:0, asked:0, uses:{gehoer:perk("gehoer"), fuehler:perk("fuehler"), echo:perk("echo"), phrase:perk("phrase")}, shield:perk("shield"), fx:null, dead:null, won:false, lost:false});
 }
 
 /* scenes: one 100 x 48 pixel painting per world, scaled up without smoothing. They serve as battlefields and as banners. */
@@ -2798,7 +2794,7 @@ function renderRpg(){
     <section class="wbanner"><canvas class="scene" data-scene="${W.scene || wid}" width="100" height="34"></canvas><div class="ph"><h2><span lang="zh-Hant" class="zh">${esc(W.zh)}</span> <span class="py">${esc(W.py)}</span></h2><p class="num">${esc(W.name)}. ${R.filter(r => starsOf(r.sid) > 0).length} of ${R.length} rooms cleared. Your weapon here is the ${esc(WEAPONS.find(x => x.id === W.weapon).name.toLowerCase())}.</p></div></section>
     <p class="note" style="margin-top:8px">${esc(W.d)} A correct answer is a hit, every mistake costs a heart.</p>
     <div class="rooms" style="margin-top:10px">${R.map((r, i) => { const open = roomOpen(wid, i), f = FOES[r.foes[0]], st = starsOf(r.sid);
-      return `<button class="room${open ? "" : " locked"}" data-ri="${i}">${pixTag(f.spr, 3, f.pal, W.tile)}<span class="t"><b>${esc(r.name)}</b><small>${r.boss ? "The boss" : "Room " + (i + 1)}, ${open ? (st ? "cleared" : "open") : "locked"}${r.boss ? "" : ". From station " + esc(SID[r.sid].code + ", " + SID[r.sid].t.join(" ").replace("- ", ""))}</small></span>${open ? stars(st) : ""}</button>`; }).join("")}</div>
+      return `<button class="room${open ? "" : " locked"}" data-ri="${i}">${pixTag(f.spr, 3, f.pal, W.tile)}<span class="t"><b>${esc(r.name)}</b><small>${r.boss ? "The boss" : "Room " + (i + 1)}, ${open ? (st ? (state.crown[r.sid] ? "crowned" : "cleared") : "open") : "locked"}${r.boss ? "" : ". From station " + esc(SID[r.sid].code + ", " + SID[r.sid].t.join(" ").replace("- ", ""))}</small></span>${open ? stars(st) : ""}</button>`; }).join("")}</div>
     <div class="sec"><h2>Weapons</h2><p>One weapon per skill. It only grows through correct first-try answers, on the maps too.</p><div class="wgrid">${WEAPONS.map(wt).join("")}</div></div>
     <p class="note" style="margin-top:16px">The adventure shares stars, reviews and the log with the maps.</p>`;
   mountPix($("viewRpg")); mountScenes($("viewRpg"));
@@ -2807,22 +2803,22 @@ function renderRpg(){
   $("viewRpg").querySelectorAll(".wnode").forEach(b => b.onclick = () => { state.rpg.world = b.dataset.w; saveLocal(); renderRpg(); const wb = $("viewRpg").querySelector(".wbanner"); if (wb && wb.scrollIntoView) wb.scrollIntoView({block:"start", behavior:stillMotion() ? "auto" : "smooth"}); });
   $("viewRpg").querySelectorAll(".room").forEach(b => b.onclick = () => { Aud.unlock(); openRoom(wid, +b.dataset.ri); });
 }
-function openRoom(w, ri){
-  const W = WORLD[w], R = ROOMS[w], r = R[ri], open = roomOpen(w, ri), sid = r.sid, hasLesson = !r.boss && lessonOf(sid);
+function openRoom(w, ri, adv){
+  const W = WORLD[w], R = ROOMS[w], r = R[ri], open = roomOpen(w, ri), sid = r.sid, hasLesson = !r.boss && lessonOf(sid), beaten = !!r.boss && starsOf(sid) > 0; adv = !!adv && beaten;
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
     <canvas class="scene sheetscene" data-scene="${r.scene || w}" data-boss="${r.boss ? 1 : 0}" width="100" height="22"></canvas>
     <h3>${esc(r.name)}</h3><span class="sub">${r.boss ? "The boss" : "Room " + (ri + 1)}, ${esc(W.name)}</span><p>${esc(r.boss ? r.d : SID[sid].d)}</p>
-    <p class="note">Enemies: ${esc(r.foes.map(f => FOES[f].name).filter((v, i, a) => a.indexOf(v) === i).join(", "))}. You start with ${heartsNow()} hearts.</p>
-    ${open ? `<div class="kv"><div><b>${stars(starsOf(sid))}</b><span>from 70%, 80%, 90%</span></div><div><b class="num">${state.best[sid] !== undefined ? pct(state.best[sid]) + "%" : "–"}</b><span>Best score</span></div></div>
-      ${diffSeg()}
+    <p class="note">Enemies: ${esc(r.foes.map(f => FOES[f].name).filter((v, i, a) => a.indexOf(v) === i).join(", "))}. You start with ${heartsNow(adv)} hearts.</p>
+    ${open ? `<div class="kv"><div><b>${stars(starsOf(sid))}</b><span>from 70%, 80%, 90%${state.crown[sid] ? ". Crowned in the advanced fight." : ""}</span></div><div><b class="num">${state.best[sid] !== undefined ? pct(state.best[sid]) + "%" : "–"}</b><span>Best score</span></div></div>
+      ${r.boss ? (beaten ? tierSeg(adv) : `<p class="note">Beat the boss and the advanced fight opens.</p>`) : ""}
       <div class="btnrow"><button class="btn solid" id="rmGo">Start fight</button>${hasLesson ? `<button class="btn line" id="rmLesson">Lesson</button>` : ""}</div>`
       : `<p><b style="color:var(--ink)">Locked.</b> ${r.boss ? "Clear all rooms of this world first." : ri > 0 && !starsOf(R[ri - 1].sid) ? "Clear room " + ri + " first." : esc(lockWhy(sid))}</p>`}
     <button class="btn line" id="rmClose">Close</button></div></div>`;
-  mountScenes(ov); bindDiff(ov, () => openRoom(w, ri));
+  mountScenes(ov); ov.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => openRoom(w, ri, b.dataset.adv === "1"));
   $("scrim").onclick = e => { if (e.target.id === "scrim") ov.innerHTML = ""; };
   $("rmClose").onclick = () => { ov.innerHTML = ""; };
   if (open) {
-    $("rmGo").onclick = () => { if (hasLesson && !state.intro[sid]) startLesson(sid, () => startFight(w, ri)); else startFight(w, ri); };
+    $("rmGo").onclick = () => { if (hasLesson && !state.intro[sid]) startLesson(sid, () => startFight(w, ri, adv)); else startFight(w, ri, adv); };
     if ($("rmLesson")) $("rmLesson").onclick = () => startLesson(sid, false);
   }
 }
@@ -3364,38 +3360,33 @@ function openChar(ch){
   };
 }
 
-/* ---------- v5: difficulty levels ---------- */
-const DIFF = [
-  {name:"Easy", xp:.75, d:"Three options instead of four, pinyin stays on, one tone of every pair is given, two extra hearts in fights. 25% less XP."},
-  {name:"Normal", xp:1, d:"The standard rules."},
-  {name:"Hard", xp:1.5, d:"A countdown on every question, no pinyin, no given tones, two hearts fewer and tougher enemies. 50% more XP, and a crown for every station you clear."}
-];
-const diffOf = () => DIFF[state.diff] ? state.diff : 1;
-const heartsNow = () => Math.max(3, 5 + perk("fell") + [2, 0, -2][diffOf()]);
-function applyDiff(qs, exam){
-  const d = diffOf(); if (d === 1) return qs;
+/* ---------- how hard a ride is: the help for beginners and the advanced fight ---------- */
+const ADV = {xp:1.5, hp:1.3, hearts:-2, d:"A countdown on every question, no pinyin, no given tones, two hearts fewer and a tougher boss. 50% more XP, and a crown when you win."};
+const helpOn = () => !!state.help;
+const heartsNow = adv => Math.max(3, 5 + perk("fell") + (adv ? ADV.hearts : 0));
+function applyHelp(qs, exam){   // what a beginner can switch on in the settings; exams stay as they are
+  if (!helpOn() || exam) return qs;
   qs.forEach(q => { if (!q || q.df) return; q.df = 1;
-    if (d === 0 && !exam) {
-      if (q.type === "mc" && q.options.length >= 4) { const w = pick(q.options.map((_, k) => k).filter(k => k !== q.answer)); q.options.splice(w, 1); if (w < q.answer) q.answer--; }
-      if (q.type === "mc" && q.prompt === "zh" && !q.showPy && !q.gapq && q.reveal && q.reveal.py && !q.options.some(o => o.cls === "py")) q.showPy = q.reveal.py;
-      if (q.type === "tone2" && q.given === null && !q.sandhi) { q.given = rnd(2); q.title = "Which tone is missing?"; q.sub = "Syllable " + (q.given + 1) + " is given. Listen for syllable " + (2 - q.given) + "."; }
-      if (q.type === "order") q.easy = true;
-      if (q.type === "pick" && !q.showChar) { q.showChar = true; q.title = "Take it apart"; q.sub = "Which parts is it made of?"; }
-    } else if (d === 2) {
-      q.showPy = null; if (q.showZh) { q.showZh = null; q.sub = "Listening only, no character."; }
-      if (q.type === "tone2" && q.given !== null && q.given !== undefined) { q.given = null; q.title = "Which two tones?"; q.sub = "Tap the tone for each syllable."; }
-      if (q.type === "order") { q.hard = true; q.bank = shuffle(q.bank.concat(shuffle(q.pool.filter(t => !q.tok.includes(t.t))).slice(0, 2))); }
-      if (q.type === "pick" && q.showChar) { q.showChar = false; q.title = "Build the character"; q.sub = "From memory: which parts is it made of?"; }
-      q.timer = q.type === "write" ? 0 : q.type === "order" || q.type === "pairs" ? 30 : q.type === "pick" ? 20 : q.type === "tone2" ? 16 : q.prompt === "text" || q.long ? 20 : 12;
-    } });
+    if (q.type === "mc" && q.options.length >= 4) { const w = pick(q.options.map((_, k) => k).filter(k => k !== q.answer)); q.options.splice(w, 1); if (w < q.answer) q.answer--; }
+    if (q.type === "mc" && q.prompt === "zh" && !q.showPy && !q.gapq && q.reveal && q.reveal.py && !q.options.some(o => o.cls === "py")) q.showPy = q.reveal.py;
+    if (q.type === "tone2" && q.given === null && !q.sandhi) { q.given = rnd(2); q.title = "Which tone is missing?"; q.sub = "Syllable " + (q.given + 1) + " is given. Listen for syllable " + (2 - q.given) + "."; }
+    if (q.type === "order") q.easy = true;
+    if (q.type === "pick" && !q.showChar) { q.showChar = true; q.title = "Take it apart"; q.sub = "Which parts is it made of?"; }
+  });
   return qs;
 }
-function diffSeg(){ return `<div class="seg diffseg" role="group" aria-label="Difficulty">${DIFF.map((d, i) => `<button data-diff="${i}" aria-pressed="${i === diffOf()}">${d.name}</button>`).join("")}</div><p class="note" id="dfNote">${esc(DIFF[diffOf()].d)}</p>`; }
-function bindDiff(root, after){
-  root.querySelectorAll("[data-diff]").forEach(b => b.onclick = () => { state.diff = +b.dataset.diff; saveLocal(); pushCloud(); if (after) return after();
-    root.querySelectorAll("[data-diff]").forEach(o => o.setAttribute("aria-pressed", String(o === b))); const n = root.querySelector("#dfNote"); if (n) n.textContent = DIFF[diffOf()].d; });
+function applyAdv(qs){   // the second fight against a boss
+  qs.forEach(q => { if (!q || q.df) return; q.df = 2;
+    q.showPy = null; if (q.showZh) { q.showZh = null; q.sub = "Listening only, no character."; }
+    if (q.type === "tone2" && q.given !== null && q.given !== undefined) { q.given = null; q.title = "Which two tones?"; q.sub = "Tap the tone for each syllable."; }
+    if (q.type === "order") { q.hard = true; q.bank = shuffle(q.bank.concat(shuffle(q.pool.filter(t => !q.tok.includes(t.t))).slice(0, 2))); }
+    if (q.type === "pick" && q.showChar) { q.showChar = false; q.title = "Build the character"; q.sub = "From memory: which parts is it made of?"; }
+    q.timer = q.type === "write" ? 0 : q.type === "order" || q.type === "pairs" ? 30 : q.type === "pick" ? 20 : q.type === "tone2" ? 16 : q.prompt === "text" || q.long ? 20 : 12;
+  });
+  return qs;
 }
-function startTimer(r, q){   // Hard: the clock starts once the recording has finished
+const tierSeg = adv => `<div class="seg" role="group" aria-label="Fight"><button data-adv="0" aria-pressed="${!adv}">Beginner</button><button data-adv="1" aria-pressed="${!!adv}">Advanced</button></div><p class="note">${adv ? esc(ADV.d) : "The fight as you know it."}</p>`;
+function startTimer(r, q){   // advanced fight: the clock starts once the recording has finished
   const rb = ov.querySelector(".ridebar"); if (!rb) return;
   const bar = document.createElement("div"); bar.className = "timer"; bar.setAttribute("role", "timer"); bar.setAttribute("aria-label", q.timer + " seconds"); bar.innerHTML = "<b></b>"; rb.insertAdjacentElement("afterend", bar);
   const go = () => { if (ride !== r || r.qs[r.i] !== q || q.done) return; const b = bar.firstChild; b.style.transition = "width " + q.timer + "s linear"; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = "0%"; }));
@@ -3577,13 +3568,13 @@ const rankName = i => rankTier(i).name + (rankDiv(i) ? " " + rankDiv(i) : "");
 function rankParts(){
   const sts = ST.filter(s => !s.secret), bx = dexBoxes(); let hz = 0; C.dex.forEach(r => { const b = bx[r[0]]; if (b !== undefined) hz += b >= 4 ? 1 : .5; });
   const stars = sts.reduce((a, s) => a + starsOf(s.id), 0), bosses = Object.keys(ROOMS).map(w => ROOMS[w].find(r => r.boss)).filter(Boolean).map(r => r.sid), beat = bosses.filter(b => starsOf(b) > 0).length;
-  const ach = BADGES.filter(b => state.badges[b[0]]).length, crowns = Math.min(sts.length, Object.keys(state.crown || {}).filter(k => SID[k] && !SID[k].secret).length);
+  const ach = BADGES.filter(b => state.badges[b[0]]).length, crowns = bosses.filter(b => (state.crown || {})[b]).length, old = Math.min(sts.length, Object.keys(state.crown || {}).filter(k => SID[k] && !SID[k].secret).length);   // old: crowns from the days of Hard still count
   return [
     {k:"Stations", v:stars / (sts.length * 3), w:.45, t:stars + " of " + sts.length * 3 + " stars", tip:"Earn stars on any line"},
     {k:"Characters", v:hz / C.dex.length, w:.2, t:Object.keys(bx).filter(c => DEX[c]).length + " of " + C.dex.length + " collected", tip:"Collect characters and make them solid"},
     {k:"Achievements", v:ach / BADGES.length, w:.2, t:ach + " of " + BADGES.length + " medals", tip:"Earn medals"},
     {k:"Bosses", v:beat / bosses.length, w:.1, t:beat + " of " + bosses.length + " defeated", tip:"Defeat the keeper of a world"},
-    {k:"Crowns", v:crowns / sts.length, w:.05, t:crowns + " of " + sts.length + " stations on Hard", tip:"Clear stations on Hard"}
+    {k:"Crowns", v:Math.min(1, crowns / bosses.length + old / sts.length), w:.05, t:crowns + " of " + bosses.length + " bosses in the advanced fight", tip:"Beat a boss in the advanced fight"}
   ];
 }
 const rankScore = () => rankParts().reduce((a, p) => a + p.v * p.w, 0) * 100;
@@ -3818,12 +3809,11 @@ function openStory(id){
     ${open ? `<div class="kv"><div><b>${stars(n3)}</b><span>${state.best[id] !== undefined ? "best " + pct(state.best[id]) + "%, " : ""}${rec ? "read " + rec.n + (rec.n === 1 ? " time" : " times") : "not read yet"}</span></div><div><b class="num">${pct(cov.f)}%</b><span>of its words known${cov.fresh.length ? ", " + cov.fresh.length + " taught first" : ""}</span></div></div>
       ${cov.homes.length && cov.fresh.length > 10 && !rec ? `<p class="note">It gets easier after ${esc(cov.homes.map(h => SID[h].code).join(", "))}: several of its words are taught there.</p>` : ""}
       <ol class="sychips" aria-label="Steps">${steps.map((x, i) => `<li><i>${i + 1}</i>${SYSTEP[x]}</li>`).join("")}</ol>
-      ${diffSeg()}
       <div class="btnrow"><button class="btn solid" id="syGo">${rec ? "Read again" : "Start"}</button>${rec ? `<button class="btn line" id="syQuiz">Quiz only</button>` : ""}</div>
       ${n3 ? `<button class="btn line" id="syNote">Read the culture note</button>` : ""}`
     : `<p><b style="color:var(--ink)">Locked.</b> ${esc(lockWhy(id))}</p>`}
     <button class="btn line" id="shClose">Close</button></div></div>`;
-  mountScenes(ov); bindDiff(ov);
+  mountScenes(ov);
   $("scrim").onclick = e => { if (e.target.id === "scrim") ov.innerHTML = ""; };
   $("shClose").onclick = () => { ov.innerHTML = ""; };
   if ($("syGo")) $("syGo").onclick = () => startStory(id);
@@ -4635,8 +4625,8 @@ awx("rpg1", () => state.rpg.wins || 0, 1);
 F.keep = fam("keep", [2, 4, BOSSIDS.length], bossN, n => n === BOSSIDS.length ? "Every keeper" : n + " keepers", n => n === BOSSIDS.length ? "Defeated the boss of every world" : "Defeated the bosses of " + n + " worlds");
 F.arms = fam("arms", [100, 500, 1500, 4000], wxpSum, n => "Weapon power " + big(n), n => "Your four weapons hold " + big(n) + " experience together");
 F.perk = fam("perk", [3, 8, 15], perkSum, n => n + " skills", n => "Learned " + n + " skill levels in the skill tree");
-F.crown = ["crown1", "crown10"].concat(fam("crown", [25, 50], crownN, n => n + " crowns", n => "Cleared " + n + " stations on Hard"));
-awx("crown1", crownN, 1); awx("crown10", crownN, 10);
+F.crown = ["crown1"].concat(fam("crown", [3, BOSSIDS.length].concat([10, 25, 50].filter(n => state.badges["crown" + n])), crownN, n => n + " crowns", n => "Earned " + n + " crowns"));   // 10, 25 and 50 are from the days of Hard: only whoever earned them still has them
+awx("crown1", crownN, 1);
 F.city = ["city1", "city6", "city12"]; awx("city1", cityBuilt, 1); awx("city6", cityBuilt, 6); awx("city12", cityBuilt, CITY.length - 1);
 F.floor = fam("floor", [10, 25, 50, 80, 120], cityLevels, n => n === 120 ? "Every level" : n + " levels", n => n === 120 ? "Every landmark at level 10" : "The levels of all landmarks add up to " + n);
 one("fame", "Famous spot", "Took a landmark to level 5, with all its words", () => cityTop() >= 5, "fame", cityTop, 5);
