@@ -57,7 +57,6 @@ h1,h2,h3{text-wrap:balance}
 .py{font-family:var(--f-py)}
 .num{font-variant-numeric:tabular-nums}
 .col{max-width:480px;margin:0 auto;padding:0 16px}
-.eyebrow{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:0;color:var(--muted)}
 
 /* header */
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
@@ -76,7 +75,6 @@ h1,h2,h3{text-wrap:balance}
 /* home */
 main{padding:16px 0 96px}
 .next{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.next .eyebrow{color:inherit;opacity:.7}
 .next h2{font-family:var(--f-display);font-weight:700;font-size:31px;line-height:1;letter-spacing:-.02em}
 .next p{opacity:.82;font-size:15px}
 .next .linetag{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:13.5px;letter-spacing:0}
@@ -95,7 +93,7 @@ main{padding:16px 0 96px}
 .ring{width:46px;height:46px;flex:none}
 .maphead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin:26px 0 4px}
 .maphead h2{font-family:var(--f-display);font-weight:700;font-size:22.5px;letter-spacing:-.02em;white-space:nowrap}
-.maphead .eyebrow{white-space:nowrap}
+.maphead .sub{white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted);margin-bottom:6px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .map{display:block;width:100%;height:auto;max-width:440px;margin:0 auto;touch-action:manipulation}
@@ -196,6 +194,7 @@ main{padding:16px 0 96px}
 .dm .p svg{width:12px;height:12px}
 .dm b{display:block;font-size:19px;font-weight:600;line-height:1.15}
 .dm b.zh{font-size:24px;font-weight:700}
+.dm b .py{font-family:var(--f-py);font-weight:500;font-size:17px;margin-left:8px}
 .dm small{display:block;color:var(--muted);font-size:13.5px;line-height:1.25}
 .rules{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .rules li{display:flex;gap:10px;align-items:baseline}
@@ -307,8 +306,8 @@ div.dm{cursor:default}
 .scene{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
 .pathhead,.wbanner{position:relative;border-radius:18px;overflow:hidden;margin-top:12px;background:#141a33}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px 14px;color:#fff;background:linear-gradient(180deg,rgba(8,10,20,.3) 0%,rgba(8,10,20,.84) 100%);text-shadow:0 1px 2px rgba(0,0,0,.55)}
-.ph .eyebrow{color:#fff;opacity:.88}
-.ph .eyebrow .zh{font-size:15px;letter-spacing:0}
+.ph h2 .py{font-size:.58em;font-weight:500;opacity:.9;margin-left:.15em}
+.arr.gap{display:inline-block;width:.8em;margin:0}
 .ph h2{font-family:var(--f-display);font-weight:700;font-size:24.5px;line-height:1;letter-spacing:-.02em}
 .ph p{font-size:14px;opacity:.92}
 .sheetscene{border-radius:12px}
@@ -366,7 +365,7 @@ div.dm{cursor:default}
 .wnode.on i{border-color:#FFC53D;box-shadow:0 0 0 2px #0b1020,0 0 0 5px rgba(255,197,61,.45)}
 .wnode.on span{background:#FFC53D;color:#131C24}
 .wnode.locked{opacity:.55}
-.wlabel{position:absolute;font-family:var(--f-display);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);pointer-events:none;white-space:nowrap}
+.wlabel{position:absolute;font-family:var(--f-display);font-weight:600;font-size:12px;font-style:italic;letter-spacing:.04em;color:rgba(255,255,255,.55);pointer-events:none;white-space:nowrap}
 .wgrid{grid-template-columns:1fr 1fr}
 .wtile:first-child{grid-column:auto}
 .wtile.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
@@ -395,7 +394,7 @@ div.dm{cursor:default}
 .map .lbl.sub{font-size:12.5px;fill:var(--muted)}
 .cheer canvas.scene{width:96px;flex:none;border-radius:8px}
 .sheet h3 .zh{text-transform:none}
-.map .sea{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;fill:var(--muted);opacity:.6}
+.map .sea{font-family:var(--f-display);font-size:12px;font-weight:500;font-style:italic;letter-spacing:.04em;fill:var(--muted);opacity:.65}
 #netSeg button{white-space:nowrap}
 .tab{flex:1 1 auto;padding:0 4px;min-width:0}
 @media (max-width:370px){.tab{font-size:13.5px;letter-spacing:.01em;padding:0 2px}}
@@ -650,7 +649,10 @@ main{padding-bottom:108px}
 html{-webkit-text-size-adjust:100%}
 body{line-height:1.42;overscroll-behavior-y:none;touch-action:manipulation;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,.tab,.btn,select{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+/* v10: one quiet line of plain text. It stands under a title, never above one */
+.sub{font-size:15px;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--muted)}
+.linetag.sub{display:flex;align-items:center;gap:8px}
+.sheet .entitle{font-weight:600;color:var(--ink);margin-top:-6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .col{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
@@ -688,8 +690,8 @@ main,.tabs{transition:opacity .25s ease}
 body.wait main,body.wait .tabs{opacity:0;transition:none}
 
 /* large titles, the area switch */
-.lt{padding-top:14px}
-.lt .eyebrow{display:block;min-height:17px}
+.lt{padding-top:20px}
+.ltsub{margin:-8px 0 14px}
 .ltrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .lt h1{font-family:var(--f-display);font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.024em;margin:1px 0 14px}
 .ltdone{font-size:17px;font-weight:600;color:var(--blue);min-height:44px;padding:0 2px 0 14px}
@@ -743,10 +745,9 @@ body.wait main,body.wait .tabs{opacity:0;transition:none}
 /* Today */
 .pass{position:relative;overflow:hidden;border-radius:28px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;color:#fff;background:#1C1C1E;background:radial-gradient(130% 95% at 105% -5%,color-mix(in srgb,var(--zc) 62%,#1C1C1E) 0%,#1C1C1E 64%),#1C1C1E;box-shadow:0 14px 34px rgba(0,0,0,.2)}
 .passno{position:absolute;right:6px;top:-30px;font-family:var(--f-display);font-weight:800;font-size:188px;line-height:1;letter-spacing:-.07em;color:#fff;opacity:.1;pointer-events:none}
-.pass .eyebrow{color:#fff;opacity:.72}
-.passzone{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:3px;min-height:30px;color:#fff}
+.passzone{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:3px;min-height:30px;color:#fff;font-size:15px;font-weight:500;opacity:.8}
 .passzone::after{content:"";position:absolute;inset:-9px -14px}
-.passzone svg{width:15px;height:15px;opacity:.72}
+.passzone svg{width:15px;height:15px}
 .pass h2{position:relative;font-family:var(--f-display);font-size:32px;line-height:1.08;font-weight:700;letter-spacing:-.024em}
 .pass p{position:relative;font-size:15.500px;line-height:1.38;opacity:.84;max-width:31ch}
 .zline{display:flex;justify-content:space-between;position:relative;margin:12px 0 2px}
@@ -762,7 +763,7 @@ body.wait main,body.wait .tabs{opacity:0;transition:none}
 .zd .pips b.on{background:var(--gold)}
 .zd:not(.done) .pips{visibility:hidden}
 .passnext{position:relative;display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:14px;border-top:.5px solid rgba(255,255,255,.2)}
-.passnext .linetag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;opacity:.8}
+.passnext .linetag{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:400;opacity:.8}
 .passnext b{font-family:var(--f-display);font-size:22px;font-weight:700;letter-spacing:-.018em;line-height:1.15}
 .pass .btn.primary{margin-top:10px;flex:none}
 .tdgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -798,9 +799,8 @@ body.wait main,body.wait .tabs{opacity:0;transition:none}
 .zup{display:flex;align-items:center;gap:14px;border-radius:22px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#2B2B30,#1C1C1E);box-shadow:0 10px 26px rgba(0,0,0,.18)}
 .zupno{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:-.03em;background:var(--gold);color:#1C1C1E;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
 .zupno svg{width:30px;height:30px}
-.zup .eyebrow{color:#fff;opacity:.7;display:block}
 .zup div > b{display:block;font-family:var(--f-display);font-size:22px;font-weight:700;letter-spacing:-.018em;line-height:1.15}
-.zup div > span:not(.eyebrow){display:block;font-size:14px;opacity:.82;line-height:1.35}
+.zup div > span{display:block;font-size:14px;opacity:.82;line-height:1.35}
 .zup div > em{display:inline-block;font-style:normal;font-size:12.500px;font-weight:700;color:#1C1C1E;background:var(--gold);border-radius:999px;padding:2px 10px;margin-top:6px}
 .hl{list-style:none;margin:2px 0;padding:0;display:flex;flex-direction:column;gap:14px}
 .hl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
@@ -1068,6 +1068,26 @@ body.wait main,body.wait .tabs{opacity:0;transition:none}
 @media (max-width:350px){.cact b{font-size:15px}.clm em{padding:5px 8px}.wishes b{font-size:21px}}
 @media (prefers-reduced-motion: reduce){.clan{animation:clanstill 15s linear forwards;top:26%}.clan svg{animation:none}}
 @keyframes clanstill{0%{opacity:0}6%{opacity:1}90%{opacity:1}100%{opacity:0}}
+/* v10: touch. Whatever can be tapped measures at least 48 px both ways, and the main button of a screen 56 px
+   (docs/design-guidelines.md). Where a larger control would crowd the screen it keeps its look and only its
+   hit area grows, through ::before. ::before is used because ::after already draws badges and halos. */
+.btn.primary,.btn.solid{min-height:56px}
+.mini .btn,.skills .btn,.ccinfo .btn,.csrow .btn,.dpl .btn{min-height:48px}
+.slow{min-height:48px}
+.set select,.set input{min-height:48px}
+.linkbtn{min-height:48px;display:inline-flex;align-items:center}
+.linkbtn.inline{display:inline;min-height:0;position:relative}
+.linkbtn.inline::before{content:"";position:absolute;inset:-14px -4px}
+.ltdone{min-height:48px}
+.zd{min-width:48px}
+.wnode{min-height:48px}
+.seg button,.spd button,.tog{position:relative;min-height:44px}
+.seg button::before,.spd button::before,.tog::before{content:"";position:absolute;inset:-2px 0}
+.x,.rkchip,.play.mini,.stop .node{position:relative}
+.x::before{content:"";position:absolute;inset:-2px}
+.rkchip::before{content:"";position:absolute;inset:-6px -2px}
+.play.mini::before{content:"";position:absolute;inset:-5px}
+.stop .node::before{content:"";position:absolute;inset:-4px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bigstars .s{transform:none;opacity:1}}
 </style>
@@ -1087,12 +1107,12 @@ body.wait main,body.wait .tabs{opacity:0;transition:none}
 </header>
 
 <main>
-  <div class="col lt" id="lt"><span class="eyebrow" id="ltEyebrow"></span><div class="ltrow"><h1 id="ltTitle">Today</h1><button class="ltdone hide" id="ltDone">Done</button></div><div class="seg areaseg hide" id="areaSeg" role="group" aria-label="Part of the map"></div></div>
+  <div class="col lt" id="lt"><div class="ltrow"><h1 id="ltTitle">Today</h1><button class="ltdone hide" id="ltDone">Done</button></div><p class="sub ltsub hide" id="ltSub"></p><div class="seg areaseg hide" id="areaSeg" role="group" aria-label="Part of the map"></div></div>
   <div class="col" id="viewToday"><div id="tdBody"></div><div id="secretBox"></div></div>
   <div class="col hide" id="viewMap">
-    <div class="seg" id="netSeg" role="group" aria-label="Level"><button data-net="1" aria-pressed="true">Level 1 · Metro</button><button data-net="2" aria-pressed="false">Level 2 · Island</button></div>
+    <div class="seg" id="netSeg" role="group" aria-label="Level"><button data-net="1" aria-pressed="true">Metro</button><button data-net="2" aria-pressed="false">Island</button></div>
     <div id="net1">
-    <div class="maphead" style="margin-top:0"><h2>Metro</h2><span class="eyebrow num" id="mapCount"></span></div>
+    <div class="maphead" style="margin-top:0"><h2>Metro</h2><span class="sub num" id="mapCount"></span></div>
     <div class="legend">
       <span><i class="dot" style="background:var(--red)"></i>Tones</span>
       <span><i class="dot" style="background:var(--blue)"></i>Sounds</span>
@@ -1517,12 +1537,12 @@ function vocabLesson(id){
   for (let i = 0; i < ws.length; i += 5) cards.push({h:i === 0 ? "New words" : "And a few more", p:i === 0 ? "Tap each word and repeat it aloud. Then you will be quizzed." : "", one:true, demo:ws.slice(i, i + 5).map(w => D(w[1] + "  " + pinyin(w[2], w[1]), (w[4] ? w[4] + " " : "") + w[3], vkeys(w), null, true))});
   if (id === "g5") cards.push({h:"Your first sentence", p:"Point at something and ask for the price. The word order is: this one, how much, money.", one:true, demo:[D("這個多少錢？", "zhège duōshǎo qián? How much is this?", ["w:这个","w:多少","w:钱"], null, true)]});
   if (id === "g2") cards.push({h:"Already a sentence", p:"Mandarin has no verb forms. 是 always stays 是, whether it is I, you or he.", one:true, demo:[D("我很好", "wǒ hěn hǎo. I am fine.", ["w:我","w:很","w:好"], null, true)]});
-  if (id === "m1") cards.unshift({h:"For " + PAL, p:"In Taiwan, “you” has its own character when you talk to a woman: 妳. It sounds exactly like 你. And 頭髮 (hair) is read tóufǎ in Taiwan, with a full third tone.", one:true, demo:[D("妳", "nǐ · you, said to a woman", ["w:你"], null, true)], p2:"The phrases are stitched together from single-word recordings by two speakers, so the rhythm is slower than natural speech."});
+  if (id === "m1") cards.unshift({h:"For " + PAL, p:"In Taiwan, “you” has its own character when you talk to a woman: 妳. It sounds exactly like 你. And 頭髮 (hair) is read tóufǎ in Taiwan, with a full third tone.", one:true, demo:[Object.assign(D("妳", "you, said to a woman", ["w:你"], null, true), {py:"nǐ"})], p2:"The phrases are stitched together from single-word recordings by two speakers, so the rhythm is slower than natural speech."});
   return cards;
 }
 function l2Lesson(id){
   const cards = [], L = C.l2, P = (h, p, demo, extra) => cards.push(Object.assign({h, p, one:true, demo}, extra || {}));
-  const pair = (t, s, num, de, au, note) => Object.assign(D("", pinyin(num) + " · " + de + (note ? ". " + note : ""), akeys(au).filter(has), null, true), {h:TS(t, s)});
+  const pair = (t, s, num, de, au, note) => Object.assign(D("", de + (note ? ". " + note : ""), akeys(au).filter(has), null, true), {h:TS(t, s), py:pinyin(num)});
   if (L.comp[id]) {
     if (id === "z1") cards.push({h:"Characters are built, not drawn", p:"Most characters consist of two parts. One hints at the meaning, the other at the sound. With two dozen components you can already guess the topic of unknown characters.", one:true,
       demo:[D("Sea", "氵 water on the left, 每 on the right as a sound hint", [], null, false, "海"), D("Mum", "女 woman on the left, 馬 (mǎ) on the right as a sound hint for mā", [], null, false, "媽")], p2:"Here you learn the components that carry meaning. They usually sit on the left or on top."});
@@ -1535,13 +1555,13 @@ function l2Lesson(id){
     cards.push({h:"Sixteen longer characters", p:"The same pad, more strokes. Two more rules carry you through almost every character.", rules:[["Rule 6", "Left part before right part, as in 你 and 好"], ["Rule 7", "Outside before inside, and close the frame last, as in 目"]]});
     cards.push({h:"From template to memory", p:"As before, a new character comes with a grey template. Once it sticks, you write it from memory.", p2:"Up to two misses per character still count as correct."});
   } else if (id === "z8") {
-    const tile = (s, r) => D(pinyin(r[1]), r[3] + " " + semGloss(r[3]) + " + " + s[0] + " · " + r[2], akeys(r[4]).filter(has), null, false, r[0]);
+    const tile = (s, r) => D(pinyin(r[1]), r[3] + " " + semGloss(r[3]) + " + " + s[0] + ", meaning " + r[2], akeys(r[4]).filter(has), null, false, r[0]);
     P("The other half hints at the sound", "You know the components that carry meaning. The rest of a character is often a sound part: a complete character whose reading is borrowed. 青 is read qīng, and so 請, 清, 情 and 晴 all sound like qing.", L.sound[0][3].map(r => tile(L.sound[0], r)), {p2:"Meaning part plus sound part: most characters are built this way."});
-    for (let i = 1; i < L.sound.length; i++) { const s = L.sound[i]; P(s[0] + " · " + pinyin(s[1]), s[0] + " means " + s[2] + ". As a sound part it gives:", s[3].map(r => tile(s, r))); }
+    for (let i = 1; i < L.sound.length; i++) { const s = L.sound[i]; P(s[0] + " " + pinyin(s[1]), s[0] + " means " + s[2] + ". As a sound part it gives:", s[3].map(r => tile(s, r))); }
     cards.push({h:"How far to trust it", p:"The hints are more than 2,000 years old and the language has moved on. Sometimes the sound still matches exactly, as in 馬 mǎ and 碼 mǎ. Often only the ending is left, as in 白 bái and 拍 pāi. Sometimes little remains, as in 門 mén and 問 wèn.", p2:"Treat it as a good guess, not as a rule."});
   } else if (id === "j1") {
     P("One language, two scripts", "Taiwan, Hong Kong and Macau write traditional characters. Mainland China, Singapore and Malaysia write simplified ones, introduced in the 1950s to make writing faster. The spoken language is the same.",
-      [pair("學", "学", "xue2", "to learn", "w:学"), pair("麵", "面", "mian4", "noodles", "s:mian4"), Object.assign(D("", "wǒ · I, unchanged", ["w:我"].filter(has), null, true), {h:"我 = 我"})]);
+      [pair("學", "学", "xue2", "to learn", "w:学"), pair("麵", "面", "mian4", "noodles", "s:mian4"), Object.assign(D("", "I, unchanged", ["w:我"].filter(has), null, true), {h:"我 = 我", py:"wǒ"})]);
     cards.push({h:"Three kinds of characters", p:"Seen from Taiwan, every character falls into one of three groups.", rules:[["Same", "Most everyday characters are identical: 我 你 好 人 大 小"], ["Rule", "One component changes the same way everywhere: 說 and 说, 請 and 请"], ["New", "A few were redrawn completely: 這 and 这, 個 and 个"]], p2:"This path teaches you to recognise simplified characters. You keep writing traditional ones."});
     for (let i = 0; i < L.j1.diff.length; i += 6) P(i ? "Six more" : "Twelve that differ", i ? "" : "Left: Taiwan. Right: mainland. Tap to listen.", L.j1.diff.slice(i, i + 6).map(r => pair(r[0], r[1], r[2], r[3], r[4])));
   } else if (L.rules[id]) {
@@ -1554,12 +1574,12 @@ function l2Lesson(id){
     cards.push({h:"Redrawn from scratch", p:"These twenty characters are among the most frequent of all, and no rule predicts their simplified shape. Each one comes with a hook to hang it on.", p2:"You only need to recognise them."});
     for (let i = 0; i < L.shapes.length; i += 5) P(i ? "Five more" : "The first five", "", L.shapes.slice(i, i + 5).map(r => pair(r[0], r[1], r[2], r[3], r[5], r[4])));
   } else if (id === "j5") {
-    const tile = m => Object.assign(D("", m[1].map(v => v[0] + " " + v[2]).join(" · "), akeys(m[1][0][8]).filter(has), null, true), {h:esc(m[1].map(v => v[0]).join(" + ")) + `<i class="arr">→</i><span class="zs" lang="zh-Hans">${esc(m[0])}</span>`});
+    const tile = m => Object.assign(D("", m[1].map(v => v[0] + " " + v[2]).join(", "), akeys(m[1][0][8]).filter(has), null, true), {h:esc(m[1].map(v => v[0]).join(" + ")) + `<i class="arr">→</i><span class="zs" lang="zh-Hans">${esc(m[0])}</span>`});
     P("Two characters, one shape", "Simplification also merged characters that sound alike. From traditional to simplified nothing can go wrong. On the way back you need the meaning: 面 can be 面, face, or 麵, noodles.", [L.merge[1], L.merge[0]].map(tile), {p2:"Automatic converters get exactly these wrong. 頭發 instead of 頭髮 is a classic."});
     for (let i = 2; i < L.merge.length; i += 5) P(i > 2 ? "And five more" : "Five more mergers", "", L.merge.slice(i, i + 5).map(tile));
   } else if (id === "j6") {
     cards.push({h:"Same thing, different word", p:"More than seventy years apart have left their mark on the vocabulary, much like British and American English. Some everyday things have two names. Others are the same word in two scripts.", p2:"In the lists: mainland on the left, Taiwan on the right."});
-    const tile = r => Object.assign(D("", r[4] + " · " + (r[5] === "d" ? pinyin(r[1]) + ", in Taiwan " + pinyin(r[3], r[2]) : pinyin(r[3], r[2])), akeys(r[7]).filter(has), null, true), {h:`<span class="zs" lang="zh-Hans">${esc(r[0])}</span><i class="arr">·</i>${esc(r[2])}`});
+    const tile = r => Object.assign(D("", r[4] + ", " + (r[5] === "d" ? pinyin(r[1]) + ", in Taiwan " + pinyin(r[3], r[2]) : pinyin(r[3], r[2])), akeys(r[7]).filter(has), null, true), {h:`<span class="zs" lang="zh-Hans">${esc(r[0])}</span><i class="arr gap"></i>${esc(r[2])}`});
     const d = L.strait.filter(r => r[5] === "d"), sm = L.strait.filter(r => r[5] === "s");
     for (let i = 0; i < d.length; i += 6) P(i ? "More different words" : "Different words", "", d.slice(i, i + 6).map(tile));
     P("One word, two scripts", "", sm.map(tile));
@@ -1680,7 +1700,7 @@ function qComp(z, i, mode){
     const ex = pick(me.ex), also = new Set(ex.slice(1)), all = shuffle([me, ...shuffle(pool.filter(o => o.g !== me.g && !also.has(o.g))).slice(0, 3)]);
     if (mode === "C") Object.assign(q, {prompt:"zh", show:ex[0], title:"Which component is inside this character?", options:all.map(o => ({m:o.g, cls:"zh"})), answer:all.indexOf(me), grid:true});
     else Object.assign(q, {prompt:"zh", show:ex[0], title:"What is this character probably about?", options:all.map(o => ({m:o.de})), answer:all.indexOf(me)});
-    q.reveal = {zh:ex[0], py:"", de:"contains " + me.g + " · " + me.de};
+    q.reveal = {zh:ex[0], py:"", de:"contains " + me.g + ", " + me.de};
   }
   return q;
 }
@@ -1691,7 +1711,7 @@ function qHz(z, zh, mode){
   const pool = C.l2.chars[z], key = "h|" + z + "|" + zh, box = (state.srs[key] || [0])[0], au = akeys(r[4]).filter(has);
   if (!mode) mode = box <= 0 ? pick(["A", "A", "C"]) : pick(["A", "B", "C", "D"]);
   if (mode === "C" && !au.length) mode = "A";
-  const q = {type:"mc", key, audio:au, rate:1, gap:au.length > 1 ? 40 : 0, sub:"", reveal:{zh:r[0], py:pinyin(r[1]), de:r[2] + (r[3] && COMP[r[3]] ? " · component " + r[3] + " " + COMP[r[3]].de.toLowerCase() : "")}};
+  const q = {type:"mc", key, audio:au, rate:1, gap:au.length > 1 ? 40 : 0, sub:"", reveal:{zh:r[0], py:pinyin(r[1]), de:r[2] + (r[3] && COMP[r[3]] ? ", with the component " + r[3] + " " + COMP[r[3]].de.toLowerCase() : "")}};
   const four = [r]; for (const o of shuffle(pool)) { if (four.length >= 4) break; if (!four.some(x => x[0] === o[0] || x[1] === o[1] || x[2] === o[2])) four.push(o); }   // no two options with the same reading or the same meaning
   const all = shuffle(four), ans = all.indexOf(r);
   if (mode === "A") Object.assign(q, {prompt:"zh", show:r[0], showPy:state.py === 1 || box <= 1 ? pinyin(r[1]) : null, title:"What does this mean?", options:all.map(o => ({m:o[2]})), answer:ans, after:true});
@@ -1721,7 +1741,7 @@ function qSound(zh, mode){
   const key = "f|z8|" + zh, box = (state.srs[key] || [0])[0], au = akeys(c.au).filter(has), fam = SNDALL.filter(o => o.si === c.si), others = SNDALL.filter(o => o.si !== c.si);
   if (!mode) mode = box <= 0 ? pick(["A", "C"]) : pick(["A", "B", "C", "D", "E"]);
   if (mode === "E" && !au.length) mode = "D";
-  const q = {type:"mc", key, audio:au, rate:1, sub:"", after:mode !== "E", grid:true, reveal:{zh, py:pinyin(c.num), de:c.de + " · sound part " + c.pho + " " + pinyin(c.ppy)}};
+  const q = {type:"mc", key, audio:au, rate:1, sub:"", after:mode !== "E", grid:true, reveal:{zh, py:pinyin(c.num), de:c.de + ", with the sound part " + c.pho + " " + pinyin(c.ppy)}};
   if (mode === "A") {
     const opts = shuffle([c.pho, c.sem].concat(shuffle(C.l2.sound.map(s => s[0]).filter(p => p !== c.pho && p !== c.sem)).slice(0, 2)));
     Object.assign(q, {prompt:"zh", show:zh, title:"Which part hints at the sound?", options:opts.map(o => ({m:o, cls:"zh"})), answer:opts.indexOf(c.pho),
@@ -1756,7 +1776,7 @@ function qSame(zh){
   const d = TSP["j1|" + zh], r = SAME[zh]; if (!d && !r) return null;
   const num = d ? d.num : r[1], de = d ? d.de : r[2], au = akeys(d ? d.au : r[3]).filter(has);
   return {type:"mc", key:"j|j1|" + zh, audio:au, rate:1, sub:"", after:true, prompt:"zh", show:zh, showPy:pinyin(num), title:"Same character on the mainland?", options:[{m:"Same"}, {m:"Different"}], answer:d ? 1 : 0, grid:true,
-    reveal:{zh, h:d ? TS(zh, d.s) : esc(zh), py:pinyin(num), de:de + (d ? "" : " · identical in both scripts")}};
+    reveal:{zh, h:d ? TS(zh, d.s) : esc(zh), py:pinyin(num), de:de + (d ? "" : ", identical in both scripts")}};
 }
 function qTS(sid, t, mode){
   const d = TSP[sid + "|" + t]; if (!d) return null;
@@ -1785,7 +1805,7 @@ function qMerge(s, t, mode){
   const d = MRG[s + "|" + t]; if (!d) return null;
   const key = "jm|" + s + "|" + t, box = (state.srs[key] || [0])[0], au = akeys(d.au).filter(has);
   if (!mode) mode = d.skip ? "M" : box <= 0 ? pick(["M", "W"]) : pick(["W", "W", "M"]);
-  const q = {type:"mc", key, audio:au, rate:1, gap:au.length > 1 ? 40 : 0, sub:"", after:true, reveal:{zh:d.wt, h:`${esc(d.wt)}<i class="arr">·</i><span class="zs" lang="zh-Hans">${esc(d.ws)}</span>`, py:pinyin(d.wnum, d.wt), de:d.wde}};
+  const q = {type:"mc", key, audio:au, rate:1, gap:au.length > 1 ? 40 : 0, sub:"", after:true, reveal:{zh:d.wt, h:`${esc(d.wt)}<i class="arr gap"></i><span class="zs" lang="zh-Hans">${esc(d.ws)}</span>`, py:pinyin(d.wnum, d.wt), de:d.wde}};
   if (mode === "M") {
     const all = shuffle(d.sibs.map(v => v[0]));
     Object.assign(q, {prompt:"de", show:d.de, title:"The mainland writes " + d.s + " for all of these. Which one is it in Taiwan?", options:all.map(o => ({m:o, cls:"zh"})), answer:all.indexOf(d.t), grid:true, explain:"As in " + d.wt + ", " + d.wde + "."});
@@ -1803,7 +1823,7 @@ function qStrait(cn, mode){
   const d = STR[cn]; if (!d) return null;
   const key = "js|" + cn, box = (state.srs[key] || [0])[0], pool = Object.values(STR).filter(o => o.cn !== cn), all = shuffle([d].concat(shuffle(pool.filter(o => o.kind === d.kind)).slice(0, 3)));
   if (!mode) mode = box <= 0 ? pick(["A", "B"]) : pick(["B", "C", "A"]);
-  const q = {type:"mc", key, rate:1, sub:"", after:true, answer:all.indexOf(d), reveal:{zh:d.tw, h:`<span class="zs" lang="zh-Hans">${esc(d.cn)}</span><i class="arr">·</i>${esc(d.tw)}`, py:d.kind === "d" ? pinyin(d.cnum) + " · " + pinyin(d.tnum, d.tw) : pinyin(d.tnum, d.tw), de:d.de + (d.kind === "d" ? " · two different words" : " · one word, two scripts")}};
+  const q = {type:"mc", key, rate:1, sub:"", after:true, answer:all.indexOf(d), reveal:{zh:d.tw, h:`<span class="zs" lang="zh-Hans">${esc(d.cn)}</span><i class="arr gap"></i>${esc(d.tw)}`, py:d.kind === "d" ? pinyin(d.cnum) + ", in Taiwan " + pinyin(d.tnum, d.tw) : pinyin(d.tnum, d.tw), de:d.de + (d.kind === "d" ? ", two different words" : ", one word in two scripts")}};
   if (mode === "A") Object.assign(q, {audio:akeys(d.aucn).filter(has), prompt:"zh", show:d.cn, hans:true, title:"A sign on the mainland. What is it?", options:all.map(o => ({m:o.de}))});
   else if (mode === "B") Object.assign(q, {audio:akeys(d.autw).filter(has), prompt:"zh", show:d.cn, hans:true, title:"And what does Taipei say?", options:all.map(o => ({m:o.tw, cls:"zh"})), grid:true});
   else Object.assign(q, {audio:akeys(d.aucn).filter(has), prompt:"zh", show:d.tw, title:"And what does the mainland say?", options:all.map(o => ({m:o.cn, cls:"zs"})), grid:true});
@@ -1934,7 +1954,7 @@ function drawMap(el, list, segs, nid, deco){
     if (segs.some(g => (g[0] === s.id && SID[g[1]].x === s.x && SID[g[1]].y > s.y) || (g[1] === s.id && SID[g[0]].x === s.x && SID[g[0]].y > s.y))) s.t.forEach((ln, i) => { const w = ln.length * 7.4 + 8; h += `<rect x="${(s.x - w / 2).toFixed(1)}" y="${lblY + i * 15 - 12}" width="${w.toFixed(1)}" height="16" rx="4" fill="var(--bg)"/>`; });
     s.t.forEach((ln, i) => { h += `<text class="lbl" x="${s.x}" y="${lblY + i * 15}" text-anchor="middle">${esc(ln)}</text>`; });
     if (state.crown[s.id]) h += crownSvg(s.x + 15, s.y - 15);
-    if (s.bonus) h += `<text x="${s.x}" y="${lblY + s.t.length * 15}" text-anchor="middle" class="tag" style="font-size:11.5px;letter-spacing:.08em;fill:var(--orange)">BONUS</text>`;
+    if (s.bonus) h += `<text x="${s.x}" y="${lblY + s.t.length * 15}" text-anchor="middle" class="tag" style="font-size:12px;fill:var(--orange)">Bonus</text>`;
     h += `<circle cx="${s.x}" cy="${s.y + 12}" r="44" fill="transparent"/></g>`;
   }
   el.innerHTML = h;
@@ -1953,9 +1973,9 @@ function openStation(id){
   const need = s.need.filter(n => !starsOf(n)).map(n => SID[n].code + " " + SID[n].t.join(" ").replace("- ", ""));
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(name)}">
     <canvas class="scene sheetscene" data-scene="${s.scene || LW[s.line] || "temple"}" data-boss="${id === "boss" ? 1 : 0}" width="100" height="22"></canvas>
-    <span class="linetag eyebrow" style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:${L.c}"></i>${esc(L.name)} · ${esc(s.code)}</span>
-    <h3>${esc(id === "m1" ? PAL + "'s phrasebook" : name)}</h3><p>${esc(s.d)}</p>
-    ${open ? `<div class="kv"><div><b>${stars(starsOf(id))}</b><span>${id === "boss" || id === "hx" ? "pass from 85%" : "from 70%, 80%, 90%"}${state.crown[id] ? " · crowned on Hard" : ""}</span></div><div><b class="num">${state.best[id] !== undefined ? pct(state.best[id]) + "%" : "–"}</b><span>Best score in ${state.plays[id] || 0} rides</span></div></div>
+    <h3>${esc(id === "m1" ? PAL + "'s phrasebook" : name)}</h3>
+    <span class="linetag sub"><i class="dot" style="background:${L.c}"></i>${esc(L.name)}, station ${esc(s.code)}</span><p>${esc(s.d)}</p>
+    ${open ? `<div class="kv"><div><b>${stars(starsOf(id))}</b><span>${id === "boss" || id === "hx" ? "pass from 85%" : "from 70%, 80%, 90%"}${state.crown[id] ? ". Crowned on Hard." : ""}</span></div><div><b class="num">${state.best[id] !== undefined ? pct(state.best[id]) + "%" : "–"}</b><span>Best score in ${state.plays[id] || 0} rides</span></div></div>
     ${diffSeg()}
     <div class="btnrow"><button class="btn solid" id="shStart">${state.plays[id] ? "Ride again" : "Start ride"}</button>${lessonOf(id) ? `<button class="btn line" id="shLesson">Lesson</button>` : ""}</div>`
     : `<p><b style="color:var(--ink)">Locked.</b> ${esc(lockWhy(id))}</p>`}
@@ -1978,7 +1998,7 @@ function loadThen(packs, keys, fn, hz, trip){
   if (trip) {   // moving on to another stop: the train takes you there while the recordings load
     ov.innerHTML = tripHtml(trip); tripAnim(trip); Aud.sfx("depart"); saveLocal();
     gate = new Promise(res => { const t = setTimeout(() => { const n = $("loadNote"); if (n && !loaded) n.textContent = "Loading recordings"; res(); }, stillMotion() ? 700 : TRIP_MS); const box = $("tripBox"); if (box) box.onclick = () => { clearTimeout(t); res(); }; });
-  } else { ov.innerHTML = `<div class="ride"><div class="col" style="justify-content:center;align-items:center;text-align:center"><canvas class="scene" id="ldScene" width="100" height="34" style="border-radius:14px;max-width:420px;margin-bottom:10px"></canvas><span class="eyebrow">Train arriving</span><h2 style="font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.02em">Loading recordings</h2><p class="note" id="loadNote"></p></div></div>`;
+  } else { ov.innerHTML = `<div class="ride"><div class="col" style="justify-content:center;align-items:center;text-align:center"><canvas class="scene" id="ldScene" width="100" height="34" style="border-radius:14px;max-width:420px;margin-bottom:10px"></canvas><h2 style="font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.02em">Loading recordings</h2><p class="note" id="loadNote"></p></div></div>`;
   loadAnim(loadScene); }
   Promise.all((packs || []).map(p => Aud.loadPack(p))).then(() => Aud.ensure(keys || [])).then(() => hz ? loadHanzi() : null).then(() => { loaded = true; return gate; }).then(() => { if (trip) Aud.sfx("arrive"); return fn(); }).catch(() => {
     ov.innerHTML = `<div class="ride"><div class="col" style="justify-content:center;gap:14px"><h2 style="font-family:var(--f-display);font-size:24px;font-weight:700;letter-spacing:-.02em">Recordings unavailable</h2><p>The audio files could not be loaded. Check your connection and try again.</p><div class="btnrow"><button class="btn solid" id="ldRetry">Retry</button><button class="btn line" id="ldBack">Back</button></div></div></div>`;
@@ -1989,7 +2009,7 @@ function loadThen(packs, keys, fn, hz, trip){
 /* ---------- lesson ---------- */
 function demoHtml(d, i){
   const tag = d.keys.length ? "button" : "div";
-  return `<${tag} class="dm" data-i="${i}">${d.g ? `<span class="g" lang="zh-Hant">${esc(d.g)}</span>` : d.tone ? toneGlyph(d.tone, "c") : d.keys.length ? `<span class="p">${IC.play}</span>` : ""}<span><b class="${d.zh ? "zh" : "py"}"${d.zh ? ' lang="zh-Hant"' : ""}>${d.h || esc(d.label)}</b><small>${esc(d.sub)}</small></span></${tag}>`;
+  return `<${tag} class="dm" data-i="${i}">${d.g ? `<span class="g" lang="zh-Hant">${esc(d.g)}</span>` : d.tone ? toneGlyph(d.tone, "c") : d.keys.length ? `<span class="p">${IC.play}</span>` : ""}<span><b class="${d.zh ? "zh" : "py"}"${d.zh ? ' lang="zh-Hant"' : ""}>${d.h || esc(d.label)}${d.py ? `<span class="py">${esc(d.py)}</span>` : ""}</b><small>${esc(d.sub)}</small></span></${tag}>`;
 }
 function startLesson(id, thenRide){
   loadScene = sceneOf(id);
@@ -2001,8 +2021,8 @@ function startLesson(id, thenRide){
     const draw = () => {
       const c = cards[i];
       ov.innerHTML = `<div class="ride"><div class="col">
-        <div class="ridebar"><button class="x" id="lsX" aria-label="Close">✕</button><div class="pager grow">${cards.map((_, k) => `<b class="${k <= i ? "on" : ""}"></b>`).join("")}</div><span class="combo">${i + 1} / ${cards.length}</span></div>
-        <div class="card">${c.scene ? `<canvas class="scene sheetscene" data-scene="${c.scene}" width="100" height="34"></canvas>` : ""}<span class="eyebrow">${esc(s.code)} · Lesson</span><h2>${esc(c.h)}</h2>${c.p ? `<p>${c.p}</p>` : ""}
+        <div class="ridebar"><button class="x" id="lsX" aria-label="Close">✕</button><div class="pager grow">${cards.map((_, k) => `<b class="${k <= i ? "on" : ""}"></b>`).join("")}</div><span class="combo">${i + 1} of ${cards.length}</span></div>
+        <div class="card">${c.scene ? `<canvas class="scene sheetscene" data-scene="${c.scene}" width="100" height="34"></canvas>` : ""}<h2>${esc(c.h)}</h2>${c.p ? `<p>${c.p}</p>` : ""}
           ${c.rules ? `<ul class="rules">${c.rules.map(r => `<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join("")}</ul>` : ""}
           ${c.demo ? `<div class="demo${c.one ? " one" : ""}">${c.demo.map(demoHtml).join("")}</div>` : ""}
           ${c.p2 ? `<p class="note">${c.p2}</p>` : ""}</div>
@@ -2068,15 +2088,15 @@ function drawQ(){
   else if (q.type === "pairs") answers = pairsAnswers(q);
   else if (q.type === "order") answers = orderAnswers(q);
   else if (q.type === "tone") answers = `<div class="tones${q.choices.length === 2 ? " two" : ""}">${q.choices.map(t => `<button class="tb" data-t="${t}">${toneGlyph(t)}<span>${TONE_NAME[t]}</span></button>`).join("")}</div>`;
-  else if (q.type === "tone2") answers = [0, 1].map(k => `<div class="sylrow"><span class="eyebrow">Syllable ${k + 1}${k === q.given ? " · given" : ""}</span><div class="tones">${[1,2,3,4].map(t => `<button class="tb small${k === q.given ? " giv" : ""}${k === q.given && t === q.tones[k] ? " sel" : ""}" data-k="${k}" data-t="${t}"${k === q.given ? " disabled" : ""}>${toneGlyph(t)}<span>${t}</span></button>`).join("")}</div></div>`).join("") + `<button class="btn solid" id="qCheck" disabled>Check</button>`;
+  else if (q.type === "tone2") answers = [0, 1].map(k => `<div class="sylrow"><span class="sub">Syllable ${k + 1}${k === q.given ? " is given" : ""}</span><div class="tones">${[1,2,3,4].map(t => `<button class="tb small${k === q.given ? " giv" : ""}${k === q.given && t === q.tones[k] ? " sel" : ""}" data-k="${k}" data-t="${t}"${k === q.given ? " disabled" : ""}>${toneGlyph(t)}<span>${t}</span></button>`).join("")}</div></div>`).join("") + `<button class="btn solid" id="qCheck" disabled>Check</button>`;
   else if (q.type === "write") answers = `<div class="btnrow"><button class="btn line" id="hwShow">Show answer</button></div>`;
   else answers = `<div class="opts${q.grid ? " grid" : ""}">${q.options.map((o, k) => `<button class="opt" data-k="${k}">${o.e ? `<span class="e">${esc(o.e)}</span>` : ""}<span><span class="m ${o.cls === "py" ? "py" : o.cls === "zh" ? "zh" : o.cls === "zs" ? "zh zs" : ""}"${o.cls === "zs" ? ' lang="zh-Hans"' : o.cls === "zh" || q.zhopt ? ' lang="zh-Hant"' : ""}>${esc(o.m)}</span>${o.s ? `<span class="s py">${esc(o.s)}</span>` : ""}</span></button>`).join("")}</div>`;
   ov.innerHTML = `<div class="ride${r.rpg ? " rpg" : ""}"><div class="col">
     <div class="ridebar"><button class="x" id="qX" aria-label="Quit">✕</button>
-      ${r.rpg ? `<span class="eyebrow grow">${esc(WORLD[r.rpg.w].name)} · ${esc(head)}</span>` : `<div class="prog" aria-label="Question ${r.i + 1} of ${r.qs.length}">${r.qs.map((_, k) => `<b class="${k < r.i ? (r.marks[k] ? "ok" : "no") : k === r.i ? "cur" : ""}"></b>`).join("")}</div>`}
+      ${r.rpg ? `<span class="sub grow">${esc(head)}</span>` : `<div class="prog" aria-label="Question ${r.i + 1} of ${r.qs.length}">${r.qs.map((_, k) => `<b class="${k < r.i ? (r.marks[k] ? "ok" : "no") : k === r.i ? "cur" : ""}"></b>`).join("")}</div>`}
       <span class="combo${r.combo >= 3 ? " hot" : ""}" id="qCombo">${r.combo >= 2 ? "Combo " + r.combo : ""}</span></div>
     ${r.rpg ? bfHtml(r.rpg) : ""}
-    <div class="qhead"><span class="eyebrow">${r.rpg ? "" : esc(head)}${q.retry ? (r.rpg ? "Second try" : " · Second try") : ""}</span><h2${q.prompt === "text" || q.long ? ' style="font-size:23px;text-transform:none;font-family:var(--f-body);font-weight:600;line-height:1.25"' : ""}>${esc(q.title)}</h2>${q.sub ? `<p>${esc(q.sub)}</p>` : ""}</div>
+    <div class="qhead"><h2${q.prompt === "text" || q.long ? ' style="font-size:23px;text-transform:none;font-family:var(--f-body);font-weight:600;line-height:1.25"' : ""}>${esc(q.title)}</h2>${q.sub ? `<p>${esc(q.sub)}</p>` : ""}${q.retry ? `<p class="sub">Second try.</p>` : ""}</div>
     ${stage ? `<div class="stage">${stage}</div>` : ""}
     <div id="qAns" style="display:flex;flex-direction:column;gap:10px">${answers}${skillsHtml(r, q)}</div>
     <div id="qFb"></div><div class="grow"></div>
@@ -2108,7 +2128,7 @@ function startWriter(q, size){
     return;
   }
   const total = d.strokes.length; let done = 0, miss = 0;
-  const say = () => { info.textContent = (done < total ? "Stroke " + (done + 1) + " of " + total : "Done") + (miss ? " · " + miss + (miss === 1 ? " miss" : " misses") : ""); };
+  const say = () => { info.textContent = (done < total ? "Stroke " + (done + 1) + " of " + total : "Done") + (miss ? ", " + miss + (miss === 1 ? " miss" : " misses") : ""); };
   say();
   writer = HanziWriter.create("hw", q.zh, {width:size, height:size, padding:18, showCharacter:false, showOutline:q.outline, strokeColor:cssVar("--ink"), outlineColor:cssVar("--hair"), drawingColor:cssVar("--blue"), highlightColor:cssVar("--gold"),
     drawingWidth:24, showHintAfterMisses:2, highlightOnComplete:true, charDataLoader:(ch, ok) => ok(HZD[ch])});
@@ -2155,8 +2175,8 @@ function answer(q, ok, a){
   else if (stg && $("qPlay")) stg.classList.add("hide");
   // feedback
   let ans = "";
-  if (q.type === "tone") ans = `${q.zh ? `<span class="zh" lang="zh-Hant">${esc(q.zh)}</span>` : ""}<span class="py">${esc(q.py)}</span><small>${TONE_NAME[q.tone]}${q.de ? " · " + esc(q.de) : ""}</small>`;
-  else if (q.type === "tone2") ans = `<span class="zh" lang="zh-Hant">${esc(q.zh)}</span><span class="py">${esc(q.sandhi || q.py)}</span><small>${q.tones.join(" + ")} · ${esc(q.de)}${q.sandhi ? " · written " + esc(q.py) : ""}</small>`;
+  if (q.type === "tone") ans = `${q.zh ? `<span class="zh" lang="zh-Hant">${esc(q.zh)}</span>` : ""}<span class="py">${esc(q.py)}</span>${q.de ? `<small>${esc(q.de)}</small>` : ""}<small>${TONE_NAME[q.tone]}</small>`;
+  else if (q.type === "tone2") ans = `<span class="zh" lang="zh-Hant">${esc(q.zh)}</span><span class="py">${esc(q.sandhi || q.py)}</span><small>${esc(q.de)}</small><small>Tones ${q.tones.join(" and ")}${q.sandhi ? ", written " + esc(q.py) : ""}</small>`;
   else if (q.reveal) ans = `${q.reveal.zh ? `<span class="zh" lang="zh-Hant">${q.reveal.h || esc(q.reveal.zh)}</span>` : ""}<span class="py">${esc(q.reveal.py)}</span>${q.reveal.de ? `<small>${esc(q.reveal.de)}</small>` : ""}`;
   const quick = !!(r.rpg && ok);   // in a fight, a hit keeps the battlefield in view; a miss gets the full explanation
   const graph = (q.type === "tone" || q.type === "tone2") && !quick ? graphSvg(q) : "";
@@ -2239,12 +2259,12 @@ function finishRide(){
   extra += v9Finish(r, st, acc);
   if ((state.days[t] || 0) >= 520 && !state.eggs.x520) { state.eggs.x520 = t; logEv(["g", now(), "520"]);
     extra += `<div class="cheer"><div><b class="num">520 XP today</b><span>Easter egg. Read aloud, 520 (wǔ èr líng) sounds like 我愛你 (wǒ ài nǐ), “I love you”. People in Taiwan text it as a number.</span></div></div>`; }
-  if (g && hasPal()) extra += `<div class="cheer">${pixTag("pal", 3)}<div><b lang="zh-Hant">${g.lost ? "沒關係，再來！" : "太棒了！"}</b><span>${esc(PAL)}: ${g.lost ? "méi guānxi, zài lái · “Never mind, once more!”" : "tài bàng le · “Awesome!”"}</span></div></div>`;
+  if (g && hasPal()) extra += `<div class="cheer">${pixTag("pal", 3)}<div><b lang="zh-Hant">${g.lost ? "沒關係，再來！" : "太棒了！"}</b><span><span class="py">${g.lost ? "méi guānxi, zài lái" : "tài bàng le"}</span><br>${esc(PAL)} says: ${g.lost ? "“Never mind, once more!”" : "“Awesome!”"}</span></div></div>`;
   if (!g && !r.review && C.loop.st[r.id] && newStars && newStars === st) extra += `<div class="cheer"><canvas class="scene" data-scene="${C.loop.st[r.id].scene}" width="100" height="48"></canvas><div><b lang="zh-Hant">${esc(C.loop.st[r.id].zh)}</b><span>New postcard: ${esc(C.loop.st[r.id].en)}</span></div></div>`;
   const fresh = []; BADGES.forEach(b => { if (!state.badges[b[0]] && b[3](r)) { state.badges[b[0]] = t; fresh.push(b); } });
   const rk1 = rankIdx(rankScore()), rkUp = rk1 > rk0; state.rk = Math.max(rk0, rk1);
   if (rkUp) { const rt = rankTier(rk1); logEv(["rk", now(), rk1, Math.round(rankScore() * 10) / 10]);
-    extra = `<div class="cheer rankup" style="border-color:${rt.c}">${rankEmblem(rk1, 56)}<div><b>Rank up: ${rankName(rk1)}</b><span><span lang="zh-Hant" class="zh">${rt.zh}</span> ${rt.py} · ${rankScore().toFixed(1)}% completion</span></div></div>` + extra; }
+    extra = `<div class="cheer rankup" style="border-color:${rt.c}">${rankEmblem(rk1, 56)}<div><b>Rank up: ${rankName(rk1)}</b><span><span lang="zh-Hant" class="zh">${rt.zh}</span> <span class="py">${rt.py}</span>. You have completed ${rankScore().toFixed(1)}% of the game.</span></div></div>` + extra; }
   logEv(["e", now(), r.lid, r.ok, r.n, r.xp, st, Math.round((Date.now() - r.t0) / 1000)]); saveLog();
   saveLocal(); pushCloud(); pushLog(); renderHeader();
   const lv = levelOf(state.xp), up = lv > r.lvl0;
@@ -2252,11 +2272,11 @@ function finishRide(){
   const conf = {}; r.wrong.forEach(q => { let k; if (q.type === "tone") k = q.py + " (" + TONE_NAME[q.tone] + ")"; else if (q.type === "tone2") k = q.zh + " " + (q.sandhi || q.py); else if (q.wrongLabel) k = q.wrongLabel; else if (q.reveal) k = (q.reveal.zh ? q.reveal.zh + " " : "") + q.reveal.py; else k = q.options[q.answer].m; conf[k] = 1; });
   const nid = nextStation();
   ov.innerHTML = `<div class="ride"><div class="col res">
-    <div class="hero"><span class="eyebrow">${g ? esc(WORLD[g.w].name) + " · " + esc(g.room.name) : r.drill ? (DRILL[r.drill].city ? "City · " : "Practice hall · ") + esc(DRILL[r.drill].name) : r.review ? "Review" : esc(SID[r.id].code + " · " + SID[r.id].t.join(" ").replace("- ", ""))}</span><h2>${title}</h2>
+    <div class="hero"><h2>${title}</h2><p class="sub">${g ? esc(g.room.name) + ", " + esc(WORLD[g.w].name) : r.drill ? esc(DRILL[r.drill].name) + (DRILL[r.drill].city ? ", in the city" : ", in the practice hall") : r.review ? "Your reviews" : esc(SID[r.id].t.join(" ").replace("- ", "") + ", station " + SID[r.id].code)}</p>
       ${r.review ? "" : `<div class="bigstars">${[0,1,2].map(i => `<span class="s" style="animation-delay:${.15 + i * .18}s">${IC.star(i < st)}</span>`).join("")}</div>`}
       <p class="note">${g ? (g.lost ? "You are out of hearts. You keep the XP and the room stays open." : g.hp + " of " + g.maxHp + " hearts left. Stars from 70%, 80% and 90% first-try accuracy.") : r.review ? r.ok + " of " + r.n + " correct on the first try." : r.boss && !st ? "You need 85%. The list below shows which line to ride again." : !st ? "From 70% you earn the first star and the next station opens." : "Stars from 70%, 80% and 90% first-try accuracy."}</p></div>
     <div class="tiles"><div class="tile"><b class="num">${pct(acc)}%</b><span>correct on the first try (${r.ok} of ${r.n})</span></div><div class="tile"><b class="num" id="rsXp">+${r.xp} XP</b><span>${bonus.map(b => b[0] + " +" + b[1]).join(", ")}</span></div></div>
-    ${up ? `<div class="card" style="border-color:var(--gold)"><span class="eyebrow">Level up</span><h2>Level ${lv} · ${esc(titleOf(lv))}</h2></div>` : ""}
+    ${up ? `<div class="card" style="border-color:var(--gold)"><h2>Level ${lv}</h2><p>Your title is now ${esc(titleOf(lv))}.</p></div>` : ""}
     ${extra}
     ${fresh.length ? `<div class="sec" style="margin-top:0"><h2>New ${fresh.length === 1 ? "medal" : "medals"}</h2>${awRow(fresh)}</div>` : ""}
     ${Object.keys(conf).length ? `<div class="sec" style="margin-top:0"><h2>Listen again</h2><p>These items will come back in tomorrow's review.</p><ul class="list">${Object.keys(conf).slice(0, 8).map(k => `<li><span lang="zh-Hant">${esc(k)}</span></li>`).join("")}</ul></div>` : ""}
@@ -2287,9 +2307,9 @@ function renderStats(){
   const mx = Math.max(state.goal, ...days.map(d => d[1]));
   const wd = ["Su","Mo","Tu","We","Th","Fr","Sa"];
   $("viewStats").innerHTML = `
-    <section class="lvcard"><div><span class="eyebrow">Level ${lv}</span><h2>${esc(titleOf(lv))}</h2></div><div class="xpbar"><b style="width:${pct((state.xp - lvlBase(lv)) / (lvlBase(lv + 1) - lvlBase(lv)))}%"></b></div><p class="note num">${state.xp} of ${lvlBase(lv + 1)} XP. ${lvlBase(lv + 1) - state.xp} more to level ${lv + 1}.</p></section>
-    <div class="tiles"><div class="tile"><b class="num">${state.xp}</b><span>Total XP · level ${lv} ${esc(titleOf(lv))}</span></div><div class="tile"><b class="num">${st}</b><span>${st === 1 ? "day" : "days"} in a row</span></div>
-      <div class="tile"><b class="num">${ST.filter(s => !s.secret || state.eggs.stop).reduce((a, s) => a + starsOf(s.id), 0)} / ${ST.filter(s => !s.secret || state.eggs.stop).length * 3}</b><span>Stars</span></div><div class="tile"><b class="num">${state.answered}</b><span>Questions answered</span></div></div>
+    <section class="lvcard"><div><h2>${esc(titleOf(lv))}</h2></div><div class="xpbar"><b style="width:${pct((state.xp - lvlBase(lv)) / (lvlBase(lv + 1) - lvlBase(lv)))}%"></b></div><p class="note num">Level ${lv}. ${state.xp} of ${lvlBase(lv + 1)} XP, ${lvlBase(lv + 1) - state.xp} more to level ${lv + 1}.</p></section>
+    <div class="tiles"><div class="tile"><b class="num">${state.xp}</b><span>XP in total</span></div><div class="tile"><b class="num">${st}</b><span>${st === 1 ? "day" : "days"} in a row</span></div>
+      <div class="tile"><b class="num">${ST.filter(s => !s.secret || state.eggs.stop).reduce((a, s) => a + starsOf(s.id), 0)}</b><span>of ${ST.filter(s => !s.secret || state.eggs.stop).length * 3} stars</span></div><div class="tile"><b class="num">${state.answered}</b><span>Questions answered</span></div></div>
     <div class="sec"><h2>Tone confusions</h2><p>${worst ? `Biggest weak spot: you hear tone ${worst.i + 1} as tone ${worst.j + 1} in ${pct(worst.f)}% of cases.` : rows.some(Boolean) ? "No confusions so far. Strong." : "Row: tone played. Column: your answer. Fills in after your first ride."}</p><div class="heat">${heat}</div></div>
     <div class="sec"><h2>Last 7 days</h2><div class="bars">${days.map(d => `<div><em class="num">${d[1] || ""}</em><i class="${d[1] >= state.goal ? "goal" : ""}" style="height:${Math.round(d[1] / mx * 82)}%"></i><span>${wd[new Date(d[0] * 86400000).getUTCDay()]}</span></div>`).join("")}</div><p>Yellow: daily goal of ${state.goal} XP reached.</p></div>
     <div class="sec"><h2>Memory</h2><p>${total ? total + " items in the review system. Correct answers stretch the gap until the next check to up to 30 days." : "Every item you answer enters the review system and comes back at growing intervals."}</p>
@@ -2306,7 +2326,7 @@ function renderStats(){
       <div class="set"><label for="setAuto">Continue automatically after a correct answer</label><select id="setAuto"><option value="0"${state.auto ? "" : " selected"}>Off</option><option value="1"${state.auto ? " selected" : ""}>On</option></select></div>
       <div class="set"><label for="setPal">Name of your companion, for an Easter egg</label><input id="setPal" maxlength="16" value="${esc(PAL)}" autocomplete="off"></div>
       <div class="set"><span>${esc(cloudNote)}</span></div>
-      <div class="set"><span>Delete progress</span><button class="btn line" id="setReset" style="min-height:40px;font-size:16px">Reset</button></div></div>
+      <div class="set"><span>Delete progress</span><button class="btn line" id="setReset">Reset</button></div></div>
     <div class="sec"><h2>Training log</h2><p>${LOG.ev.length} events on this device. Every answer is stored with response time, replays and audio diagnostics. ${cloud ? "The log is also saved to your account, where Claude can analyse it directly." : "Copy it and paste it into the chat."}</p>
       <div class="btnrow"><button class="btn line" id="logCopy">Copy log</button></div><p class="note" id="logMsg" role="status"></p><textarea class="logbox hide" id="logBox" readonly aria-label="Training log as text"></textarea></div>
     <div class="sec"><h2>Sources</h2><p class="note">Stroke data: Make Me a Hanzi (Arphic Public License), drawn with Hanzi Writer. Traditional and simplified forms were checked against OpenCC (Apache 2.0), readings against pypinyin. The coastline of the world map is from Natural Earth (public domain). Typefaces: Noto Sans, Noto Serif and LXGW WenKai (SIL Open Font License). Syllables: Chen Wang. Words: Yue Tan (Shtooka project). Both from the audio-cmn collection by Hugo Lopez, licence CC BY-SA. The speakers use mainland Standard Mandarin. The tones are the same in Taiwan, and the Taiwan accent station explains the accent. The lines of the stories are spoken by a synthetic voice, Kokoro v1.1-zh (Apache 2.0) run with sherpa-onnx, in mainland Standard Mandarin on both routes. 52 of the 84 words of the city are spoken by the same voice. Every clip was checked by a speech recogniser, not by a human ear. The slow versions are the same clips stretched at the same pitch. Pitch curves were measured from the recordings, and the shifted voices come from faster or slower playback.</p></div>`;
@@ -2540,7 +2560,7 @@ function foundEgg(id, badge){ state.eggs[id] = today(); state.badges[badge] = to
 function renderSecret(){
   const box = $("secretBox"); if (!state.eggs.stop) { box.innerHTML = ""; return; }
   const st = starsOf("m1");
-  box.innerHTML = `<div class="sec"><h2>Secret stop</h2><button class="room" id="secretGo">${pixTag("pal", 3)}<span class="t"><b>M · ${esc(PAL)}'s phrasebook</b><small>${st ? esc(PAL) + " has joined you in every world" : "Eleven things to say to a red-haired friend in Taipei"}</small></span>${stars(st)}</button></div>`;
+  box.innerHTML = `<div class="sec"><h2>Secret stop</h2><button class="room" id="secretGo">${pixTag("pal", 3)}<span class="t"><b>${esc(PAL)}'s phrasebook</b><small>${st ? esc(PAL) + " has joined you in every world" : "Eleven things to say to a red-haired friend in Taipei"}</small></span>${stars(st)}</button></div>`;
   mountPix(box); $("secretGo").onclick = () => { Aud.unlock(); openStation("m1"); };
 }
 const spFree = () => levelOf(state.xp) - 1 - PERKS.reduce((a, p) => a + perk(p.id), 0);
@@ -2680,7 +2700,7 @@ let bfOn = false;
 function bfTick(t){ if (!ride || !ride.rpg) { bfOn = false; return; } const c = $("bfCanvas"); if (c) bfPaint(c, ride.rpg, t); requestAnimationFrame(bfTick); }
 function bfHtml(g){
   const foe = g.foes[Math.min(g.ei, g.foes.length - 1)];
-  return `<div class="bfhud"><span id="bfHearts">${heartsHtml(g.hp, g.maxHp)}</span><span class="foe" id="bfFoe">${esc(foe.name)} ${Math.min(g.ei + 1, g.foes.length)}/${g.foes.length}</span><span class="foebar"><b id="bfHp" style="width:${Math.round(foe.hp / foe.max * 100)}%"></b></span></div>
+  return `<div class="bfhud"><span id="bfHearts">${heartsHtml(g.hp, g.maxHp)}</span><span class="foe" id="bfFoe">${esc(foe.name)}, ${Math.min(g.ei + 1, g.foes.length)} of ${g.foes.length}</span><span class="foebar"><b id="bfHp" style="width:${Math.round(foe.hp / foe.max * 100)}%"></b></span></div>
     <div class="bf" id="bf"><canvas id="bfCanvas" width="100" height="48" role="img" aria-label="Battle scene"></canvas></div>`;
 }
 function bfHud(g){
@@ -2691,10 +2711,10 @@ function bfHud(g){
 function bfFloat(text, side, heal){ const b = $("bf"); if (!b) return; const d = document.createElement("div"); d.className = "dmg" + (heal ? " heal" : ""); d.textContent = text; d.style.left = side === "foe" ? "70%" : side === "pal" ? "2%" : "18%"; b.appendChild(d); setTimeout(() => d.remove(), 950); }
 function skillsHtml(r, q){
   const g = r.rpg, b = []; if (!g) return "";
-  if (g.uses.gehoer > 0 && q.type === "tone" && q.cmp) b.push(`<button class="btn line" id="skGehoer">Second Hearing · ${g.uses.gehoer}</button>`);
-  if (g.uses.echo > 0 && q.type === "mc" && q.cmp && q.prompt === "audio") b.push(`<button class="btn line" id="skEcho">Echo Shot · ${g.uses.echo}</button>`);
-  if (g.uses.phrase > 0 && q.type === "mc" && q.reveal && q.reveal.py && !q.showPy && q.prompt !== "text" && !q.options.some(o => o.cls === "py")) b.push(`<button class="btn line" id="skPhrase">Phrasebook · ${g.uses.phrase}</button>`);
-  if (g.uses.fuehler > 0 && (q.type === "tone" ? q.choices.length > 2 : q.type === "tone2" || (q.type === "mc" && q.options.length > 2))) b.push(`<button class="btn line" id="skFuehler">Tone Sense · ${g.uses.fuehler}</button>`);
+  if (g.uses.gehoer > 0 && q.type === "tone" && q.cmp) b.push(`<button class="btn line" id="skGehoer">Second Hearing, ${g.uses.gehoer} left</button>`);
+  if (g.uses.echo > 0 && q.type === "mc" && q.cmp && q.prompt === "audio") b.push(`<button class="btn line" id="skEcho">Echo Shot, ${g.uses.echo} left</button>`);
+  if (g.uses.phrase > 0 && q.type === "mc" && q.reveal && q.reveal.py && !q.showPy && q.prompt !== "text" && !q.options.some(o => o.cls === "py")) b.push(`<button class="btn line" id="skPhrase">Phrasebook, ${g.uses.phrase} left</button>`);
+  if (g.uses.fuehler > 0 && (q.type === "tone" ? q.choices.length > 2 : q.type === "tone2" || (q.type === "mc" && q.options.length > 2))) b.push(`<button class="btn line" id="skFuehler">Tone Sense, ${g.uses.fuehler} left</button>`);
   return b.length ? `<div class="skills">${b.join("")}</div>` : "";
 }
 function bfMount(r, q, pb){
@@ -2703,7 +2723,7 @@ function bfMount(r, q, pb){
     const b = c.getBoundingClientRect(), mx = (e.clientX - b.left) / b.width * 100, my = (e.clientY - b.top) / b.height * 48;
     if (g.w !== "temple" || mx < 73 || mx > 93 || my > 17 || g.red) return;
     g.moonTaps = (g.moonTaps || 0) + 1;
-    if (g.moonTaps >= 3) { g.red = true; if (!state.eggs.moon) foundEgg("moon", "egg2"); toast("<b>紅月 · hóng yuè</b><br>Red moon. 紅 (hóng) means red, 月 (yuè) means moon. Someone you know would like this colour."); }
+    if (g.moonTaps >= 3) { g.red = true; if (!state.eggs.moon) foundEgg("moon", "egg2"); toast("<b>紅月 <span class=\"py\">hóng yuè</span></b><br>Red moon. 紅 (hóng) means red, 月 (yuè) means moon. Someone you know would like this colour."); }
   };
   if (!bfOn) { bfOn = true; requestAnimationFrame(bfTick); }
   const a = $("skGehoer"), f = $("skFuehler"), e = $("skEcho"), p = $("skPhrase");
@@ -2765,20 +2785,20 @@ function worldMap(){
 function renderRpg(){
   const lv = levelOf(state.xp), free = spFree(), maxHp = 5 + perk("fell"), wid = curWorld(), W = WORLD[wid], R = ROOMS[wid];
   const wt = w => { const xp = wxpOf(w.id), l = wLevel(xp), t = tierOf(w.id, l), a = 10 * (l - 1) * l, b = 10 * l * (l + 1);
-    return `<div class="wtile${w.id === W.weapon ? " on" : ""}">${pixTag(w.spr, 3, t.pal, w.id === "brush" ? "#e4dcc6" : null)}<div><span class="a">${esc(w.area)}</span><b>${esc(t.name)}</b><span class="num">Level ${l} · ${wDmg(l)} damage</span><div class="wbar"><i style="width:${Math.round((xp - a) / (b - a) * 100)}%"></i></div></div></div>`; };
+    return `<div class="wtile${w.id === W.weapon ? " on" : ""}">${pixTag(w.spr, 3, t.pal, w.id === "brush" ? "#e4dcc6" : null)}<div><span class="a">${esc(w.area)}</span><b>${esc(t.name)}</b><span class="num">Level ${l}, ${wDmg(l)} damage</span><div class="wbar"><i style="width:${Math.round((xp - a) / (b - a) * 100)}%"></i></div></div></div>`; };
   $("viewRpg").innerHTML = `
     <section class="heroCard"><span class="pixwrap" style="display:flex;align-items:flex-end;gap:2px">${hasPal() ? `<span data-pix="pal" data-scale="4"></span>` : ""}<span data-pix="heroFull" data-w="${W.weapon}" data-scale="4"></span></span>
-      <div style="flex:1;min-width:0"><span class="eyebrow" style="color:inherit;opacity:.7">Your hero</span><h2>Level ${lv}</h2><p style="opacity:.85;display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(titleOf(lv))} ${heartsHtml(maxHp, maxHp)}</p>
-      <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="rpTree">Skill Tree${free > 0 ? " · " + free + (free === 1 ? " point" : " points") : ""}</button></div></div></section>
+      <div style="flex:1;min-width:0"><h2>Level ${lv}</h2><p style="opacity:.85;display:flex;align-items:center;gap:8px;flex-wrap:wrap">${esc(titleOf(lv))} ${heartsHtml(maxHp, maxHp)}</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn primary" id="rpTree">${free > 0 ? "Spend " + free + (free === 1 ? " skill point" : " skill points") : "Skill tree"}</button></div></div></section>
     <div class="sec"><h2>World map</h2><p>Six worlds. Tap a place to travel there.</p>
       <div class="wmap"><canvas id="wmCanvas" width="${GEO.w}" height="${GEO.h}" role="img" aria-label="Pixel map of Taiwan and the strait"></canvas>
         <span class="wlabel" style="left:27%;top:60%;transform:rotate(-62deg)">Taiwan Strait</span><span class="wlabel" style="left:3%;top:6%">Mainland</span><span class="wlabel" style="left:63%;top:92%">Taiwan</span>
         ${WORLDS.map(w => { const p = GEO.at[w.id], open = worldOpen(w.id), n = ROOMS[w.id].filter(r => starsOf(r.sid) > 0).length;
           return `<button class="wnode${w.id === wid ? " on" : ""}${open ? "" : " locked"}" data-w="${w.id}" style="left:${(p[0] / GEO.w * 100).toFixed(1)}%;top:${(p[1] / GEO.h * 100).toFixed(1)}%;--wc:${LINES[w.line].c}" aria-label="${esc(w.name)}, ${n} of ${ROOMS[w.id].length} cleared" aria-pressed="${w.id === wid}"><i></i><span>${esc(w.short)}</span></button>`; }).join("")}</div></div>
-    <section class="wbanner"><canvas class="scene" data-scene="${W.scene || wid}" width="100" height="34"></canvas><div class="ph"><span class="eyebrow"><span lang="zh-Hant" class="zh">${esc(W.zh)}</span> · ${esc(W.py)}</span><h2>${esc(W.name)}</h2><p class="num">${R.filter(r => starsOf(r.sid) > 0).length} of ${R.length} cleared · weapon: ${esc(WEAPONS.find(x => x.id === W.weapon).name.toLowerCase())}</p></div></section>
+    <section class="wbanner"><canvas class="scene" data-scene="${W.scene || wid}" width="100" height="34"></canvas><div class="ph"><h2><span lang="zh-Hant" class="zh">${esc(W.zh)}</span> <span class="py">${esc(W.py)}</span></h2><p class="num">${esc(W.name)}. ${R.filter(r => starsOf(r.sid) > 0).length} of ${R.length} rooms cleared. Your weapon here is the ${esc(WEAPONS.find(x => x.id === W.weapon).name.toLowerCase())}.</p></div></section>
     <p class="note" style="margin-top:8px">${esc(W.d)} A correct answer is a hit, every mistake costs a heart.</p>
     <div class="rooms" style="margin-top:10px">${R.map((r, i) => { const open = roomOpen(wid, i), f = FOES[r.foes[0]], st = starsOf(r.sid);
-      return `<button class="room${open ? "" : " locked"}" data-ri="${i}">${pixTag(f.spr, 3, f.pal, W.tile)}<span class="t"><b>${r.boss ? "Boss" : "Room " + (i + 1)} · ${esc(r.name)}</b><small>${open ? (st ? "Cleared" : "Open") : "Locked"}${r.boss ? "" : " · " + esc(SID[r.sid].code + " " + SID[r.sid].t.join(" ").replace("- ", ""))}</small></span>${open ? stars(st) : ""}</button>`; }).join("")}</div>
+      return `<button class="room${open ? "" : " locked"}" data-ri="${i}">${pixTag(f.spr, 3, f.pal, W.tile)}<span class="t"><b>${esc(r.name)}</b><small>${r.boss ? "The boss" : "Room " + (i + 1)}, ${open ? (st ? "cleared" : "open") : "locked"}${r.boss ? "" : ". From station " + esc(SID[r.sid].code + ", " + SID[r.sid].t.join(" ").replace("- ", ""))}</small></span>${open ? stars(st) : ""}</button>`; }).join("")}</div>
     <div class="sec"><h2>Weapons</h2><p>One weapon per skill. It only grows through correct first-try answers, on the maps too.</p><div class="wgrid">${WEAPONS.map(wt).join("")}</div></div>
     <p class="note" style="margin-top:16px">The adventure shares stars, reviews and the log with the maps.</p>`;
   mountPix($("viewRpg")); mountScenes($("viewRpg"));
@@ -2791,7 +2811,7 @@ function openRoom(w, ri){
   const W = WORLD[w], R = ROOMS[w], r = R[ri], open = roomOpen(w, ri), sid = r.sid, hasLesson = !r.boss && lessonOf(sid);
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
     <canvas class="scene sheetscene" data-scene="${r.scene || w}" data-boss="${r.boss ? 1 : 0}" width="100" height="22"></canvas>
-    <span class="eyebrow">${esc(W.name)} · ${r.boss ? "Boss" : "Room " + (ri + 1)}</span><h3>${esc(r.name)}</h3><p>${esc(r.boss ? r.d : SID[sid].d)}</p>
+    <h3>${esc(r.name)}</h3><span class="sub">${r.boss ? "The boss" : "Room " + (ri + 1)}, ${esc(W.name)}</span><p>${esc(r.boss ? r.d : SID[sid].d)}</p>
     <p class="note">Enemies: ${esc(r.foes.map(f => FOES[f].name).filter((v, i, a) => a.indexOf(v) === i).join(", "))}. You start with ${heartsNow()} hearts.</p>
     ${open ? `<div class="kv"><div><b>${stars(starsOf(sid))}</b><span>from 70%, 80%, 90%</span></div><div><b class="num">${state.best[sid] !== undefined ? pct(state.best[sid]) + "%" : "–"}</b><span>Best score</span></div></div>
       ${diffSeg()}
@@ -2824,12 +2844,12 @@ function openTree(tab, sel){
   });
   const p = P.find(x => x.id === sel), lv = p ? perk(p.id) : 0, ready = p && starsOf(p.need) > 0;
   ov.innerHTML = `<div class="ride"><div class="col">
-    <div class="ridebar"><button class="x" id="trX" aria-label="Close">✕</button><span class="eyebrow grow">Skill Tree</span><span class="chip${free > 0 ? "" : " quiet"}">${free} ${free === 1 ? "point" : "points"} free</span></div>
+    <div class="ridebar"><button class="x" id="trX" aria-label="Close">✕</button><span class="sub grow">Skill tree</span><span class="chip${free > 0 ? "" : " quiet"}">${free} ${free === 1 ? "point" : "points"} free</span></div>
     <div class="seg" role="group" aria-label="Weapon">${WEAPONS.map(w => `<button data-tab="${w.id}" aria-pressed="${w.id === tab}">${esc(w.name)}</button>`).join("")}</div>
-    <p class="note">${esc(wp.name)} · ${esc(wp.area)}. The trunk on the left: stations you clear. On the right: abilities you buy with points. You earn one point per level, shared by all four weapons.</p>
+    <p class="note">${esc(wp.name)}, ${esc(wp.area)}. The trunk on the left: stations you clear. On the right: abilities you buy with points. You earn one point per level, shared by all four weapons.</p>
     <svg class="tree" viewBox="0 0 360 ${H}" role="group" aria-label="Skill tree for the ${esc(wp.name.toLowerCase())}">${s}</svg>
-    ${p ? `<div class="card" id="trInfo"><span class="eyebrow">Ability · level ${lv} of ${p.max}</span><h2>${esc(p.name)}</h2><p>${esc(p.d)}</p>
-      ${!ready ? `<p class="note">Clear ${esc(SID[p.need].code + " " + SID[p.need].t.join(" ").replace("- ", ""))} first.</p>` : lv >= p.max ? `<p class="note">Fully upgraded.</p>` : `<button class="btn solid" id="trLearn"${free > 0 ? "" : " disabled"}>${free > 0 ? "Learn · 1 point" : "No point free"}</button>`}</div>` : ""}
+    ${p ? `<div class="card" id="trInfo"><h2>${esc(p.name)}</h2><p class="sub">An ability, at level ${lv} of ${p.max}.</p><p>${esc(p.d)}</p>
+      ${!ready ? `<p class="note">Clear ${esc(SID[p.need].code + " " + SID[p.need].t.join(" ").replace("- ", ""))} first.</p>` : lv >= p.max ? `<p class="note">Fully upgraded.</p>` : `<button class="btn solid" id="trLearn"${free > 0 ? "" : " disabled"}>${free > 0 ? "Learn for 1 point" : "No point free"}</button>`}</div>` : ""}
     <div class="grow"></div></div></div>`;
   $("trX").onclick = closeOverlay;
   ov.querySelectorAll(".seg button").forEach(b => b.onclick = () => openTree(b.dataset.tab));
@@ -3152,7 +3172,7 @@ function qBuild(zh){
     reveal:{zh, py:pinyin(d.num), de:d.de}, explain:d.hint || "",
     fbHtml:`<div class="parts">${d.parts.map(p => `<div class="part ${p[1] === "m" ? "m" : p[1] === "s" ? "s" : ""}"><b class="zh" lang="zh-Hant">${esc(p[0])}</b><span><em>${role(p)}</em>${esc(p[1] === "s" ? pinyin(p[2]) : p[2])}</span></div>`).join("")}</div>`};
 }
-const pickStage = q => q.showChar ? `${bigZh(q.zh)}<div class="py" style="font-size:22px">${esc(q.py)} · ${esc(q.de)}</div>` : `<div class="orderde">${esc(q.de)}</div><div class="py" style="font-size:24px">${esc(q.py)}</div>`;
+const pickStage = q => q.showChar ? `${bigZh(q.zh)}<div class="py" style="font-size:22px">${esc(q.py)}</div><div class="orderde">${esc(q.de)}</div>` : `<div class="orderde">${esc(q.de)}</div><div class="py" style="font-size:24px">${esc(q.py)}</div>`;
 const pickAnswers = q => `<div class="bank" id="pkBank">${q.bank.map((g, k) => `<button class="tk pk" data-k="${k}" aria-pressed="false"><span class="zh" lang="zh-Hant">${esc(g)}</span></button>`).join("")}</div><button class="btn solid" id="qCheck" disabled>Check</button>`;
 function pickBind(q){
   const sel = new Set();
@@ -3174,7 +3194,7 @@ const pairsAnswers = q => `<div class="pairs"><div class="prcol">${q.left.map(c 
 function pairsBind(q){
   let cur = null, open = q.left.length, miss = 0; q.missed = {}; q.found = {};
   const L = [...ov.querySelectorAll(".pr.l")], R = [...ov.querySelectorAll(".pr.r")];
-  const note = () => { const n = $("prNote"); if (n) n.textContent = (open ? open + (open === 1 ? " pair" : " pairs") + " to go" : "All pairs found") + (miss ? " · " + miss + (miss === 1 ? " miss" : " misses") : "") + "."; };
+  const note = () => { const n = $("prNote"); if (n) n.textContent = (open ? open + (open === 1 ? " pair" : " pairs") + " to go" : "All pairs found") + (miss ? ", " + miss + (miss === 1 ? " miss" : " misses") : "") + "."; };
   L.forEach(b => b.onclick = () => { if (q.done || b.classList.contains("ok")) return; cur = b.dataset.c; L.forEach(x => x.classList.toggle("sel", x === b)); Aud.sfx("tick"); });
   R.forEach(b => b.onclick = () => {
     if (q.done || b.classList.contains("ok") || !cur) return;
@@ -3197,7 +3217,7 @@ function qWordB(w){
   const chs = [...o.w], key = "wb|" + w, box = (state.srs[key] || [0])[0], bx = dexBoxes(), au = o.keys.filter(has);
   let cand = chs.map((c, i) => i).filter(i => bx[chs[i]] !== undefined || EVC[chs[i]]); if (!cand.length) cand = chs.map((c, i) => i);
   const i = pick(cand), zh = chs[i], opts = dexOptions(zh).opts;
-  return {type:"mc", key, audio:au, rate:1, gap:au.length > 1 ? 40 : 0, prompt:"zh", show:chs.map((c, k) => k === i ? "＿" : c).join(""), full:o.w, sub:o.de + (box <= 0 ? " · " + pinyin(o.num, o.w) : ""),
+  return {type:"mc", key, audio:au, rate:1, gap:au.length > 1 ? 40 : 0, prompt:"zh", show:chs.map((c, k) => k === i ? "＿" : c).join(""), full:o.w, sub:o.de + (box <= 0 ? ", " + pinyin(o.num, o.w) : ""),
     title:"Which character completes the word?", options:opts.map(c => ({m:c, cls:"zh"})), answer:opts.indexOf(zh), grid:true, gapq:true, after:true, reveal:{zh:o.w, py:pinyin(o.num, o.w), de:o.de}, explain:DEX[zh].hint || ""};
 }
 
@@ -3255,9 +3275,9 @@ function practiceHtml(){
 /* Hanzi tab: three paths, the practice hall, the collection */
 const DEXG = ["First strokes", "Reading", "Sound families", "Two scripts", "Everyday"];
 const HPATH = {
-  t:{lvl:2, zh:"繁體", hans:false, name:"Traditional", line:"Traditional line", scene:"ink", where:"Taiwan · Hong Kong · Macau", d:"Components, sound parts, reading and writing by hand.", h:556, deco:"tw"},
-  s:{lvl:3, zh:"简体", hans:true, name:"Simplified", line:"Simplified line", scene:"neon", where:"Mainland China · Singapore · Malaysia", d:"Read mainland text with what you know from Taiwan.", h:276, deco:"city"},
-  e:{lvl:5, zh:"日常", hans:false, name:"Everyday", line:"Everyday line", scene:"jiufen", where:"Signs · menus · messages", d:"96 characters you meet in every sentence, eight per stop.", h:556, deco:"grid"}
+  t:{lvl:2, zh:"繁體", hans:false, name:"Traditional", line:"Traditional line", scene:"ink", where:"Used in Taiwan, Hong Kong and Macau.", d:"Components, sound parts, reading and writing by hand.", h:556, deco:"tw"},
+  s:{lvl:3, zh:"简体", hans:true, name:"Simplified", line:"Simplified line", scene:"neon", where:"Used in mainland China, Singapore and Malaysia.", d:"Read mainland text with what you know from Taiwan.", h:276, deco:"city"},
+  e:{lvl:5, zh:"日常", hans:false, name:"Everyday", line:"Everyday line", scene:"jiufen", where:"For signs, menus and messages.", d:"96 characters you meet in every sentence, eight per stop.", h:556, deco:"grid"}
 };
 function renderHanzi(){
   const PS = hzPaths(), p = PS.includes(state.path) ? state.path : "t", P = HPATH[p], L = ST.filter(s => s.lvl === P.lvl), done = L.filter(s => starsOf(s.id) > 0).length, nid = nextStation(), bx = dexBoxes();
@@ -3266,14 +3286,14 @@ function renderHanzi(){
     return `<button class="dx${cls}" data-ch="${r[0]}" aria-label="${esc(r[0] + ", " + r[3])}"><span class="${sim ? "zs" : "zh"}" lang="${sim ? "zh-Hans" : "zh-Hant"}">${esc(sim ? r[1] : r[0])}</span>${r[1] ? `<i lang="${sim ? "zh-Hant" : "zh-Hans"}">${esc(sim ? r[0] : r[1])}</i>` : ""}</button>`; };
   $("viewHanzi").innerHTML = `
     <div class="seg seg3${PS.length < 2 ? " hide" : ""}" role="group" aria-label="Path">${PS.map(k => `<button data-p="${k}" aria-pressed="${p === k}"><span lang="${HPATH[k].hans ? "zh-Hans" : "zh-Hant"}" class="${HPATH[k].hans ? "zs" : "zh"}">${HPATH[k].zh}</span><small>${HPATH[k].name}</small></button>`).join("")}</div>
-    <section class="pathhead"><canvas class="scene" data-scene="${P.scene}" width="100" height="34"></canvas><div class="ph"><span class="eyebrow">${P.where}</span><h2>${P.name} path</h2><p>${P.d}</p></div></section>
-    <div class="maphead"><h2>${P.line}</h2><span class="eyebrow num">${done} / ${L.length} stations</span></div>
+    <section class="pathhead"><canvas class="scene" data-scene="${P.scene}" width="100" height="34"></canvas><div class="ph"><h2>${P.name} path</h2><p>${P.where} ${P.d}</p></div></section>
+    <div class="maphead"><h2>${P.line}</h2><span class="sub num">${done} of ${L.length} stations</span></div>
     <svg class="map" id="map2" viewBox="0 0 360 ${P.h}" role="group" aria-label="${P.line}"></svg>
-    ${p === "e" || !feat(p === "s" ? "cn" : "story") ? "" : `<button class="room" data-go="${p === "s" ? "cn" : "tw"}" style="margin-top:14px"><canvas class="scene" data-scene="${p === "s" ? "beijing" : "taipei"}" width="100" height="48" style="width:76px;flex:none;border-radius:10px"></canvas><span class="t"><b>${p === "s" ? "Mainland route" : "Taiwan route"} · stories</b><small>${p === "s" ? "Read simplified characters in whole dialogues: Beijing, the Great Wall, Xi'an, Chengdu, Shanghai, Hangzhou." : "Read traditional characters in whole dialogues: a first hello, tea in Taipei, the night market, Jiufen, Tainan and two festivals."}</small></span></button>`}
+    ${p === "e" || !feat(p === "s" ? "cn" : "story") ? "" : `<button class="room" data-go="${p === "s" ? "cn" : "tw"}" style="margin-top:14px"><canvas class="scene" data-scene="${p === "s" ? "beijing" : "taipei"}" width="100" height="48" style="width:76px;flex:none;border-radius:10px"></canvas><span class="t"><b>Stories on the ${p === "s" ? "mainland" : "Taiwan"} route</b><small>${p === "s" ? "Read simplified characters in whole dialogues: Beijing, the Great Wall, Xi'an, Chengdu, Shanghai, Hangzhou." : "Read traditional characters in whole dialogues: a first hello, tea in Taipei, the night market, Jiufen, Tainan and two festivals."}</small></span></button>`}
     ${practiceHtml()}
     <div class="sec"><h2>Collection</h2><p>${got} of ${C.dex.length} characters collected, ${solid} of them solid. Tap any character for its strokes, its parts and its ${p === "s" ? "Taiwan" : "mainland"} twin.</p>
       <div class="legend"><span><i class="dxk new"></i>not practised</span><span><i class="dxk"></i>collected</span><span><i class="dxk solid"></i>solid</span></div>
-      ${(p === "e" ? [4, 0, 1, 2, 3] : [0, 1, 2, 3, 4]).filter(gi => dexGroupOn(gi, bx)).map(gi => { const rows = C.dex.filter(r => r[6] === gi); return `<h3 class="dexh">${DEXG[gi]}<span class="num">${rows.filter(r => bx[r[0]] !== undefined).length} / ${rows.length}</span></h3><div class="dex">${rows.map(tile).join("")}</div>`; }).join("")}</div>`;
+      ${(p === "e" ? [4, 0, 1, 2, 3] : [0, 1, 2, 3, 4]).filter(gi => dexGroupOn(gi, bx)).map(gi => { const rows = C.dex.filter(r => r[6] === gi); return `<h3 class="dexh">${DEXG[gi]}<span class="num">${rows.filter(r => bx[r[0]] !== undefined).length} of ${rows.length}</span></h3><div class="dex">${rows.map(tile).join("")}</div>`; }).join("")}</div>`;
   drawMap($("map2"), L, p === "t" ? SEG2 : p === "s" ? SEG3 : SEG5, nid, P.deco); mountScenes($("viewHanzi"));
 }
 $("viewHanzi").addEventListener("click", e => {
@@ -3303,15 +3323,15 @@ function openChar(ch){
   const box = dexBoxes()[ch], au = akeys(d.au).filter(k => B.where[k]), S = 156;
   const fam = d.parts.filter(p => p[1]).flatMap(p => C.dex.filter(r => r[0] !== ch && r[4].some(q => q[0] === p[0] && q[1] === p[1])).map(r => r[0])).filter((v, i, a) => a.indexOf(v) === i).slice(0, 12);
   ov.innerHTML = `<div class="ride"><div class="col">
-    <div class="ridebar"><button class="x" id="ccX" aria-label="Close">✕</button><span class="eyebrow grow">Character card</span><span class="chip${box === undefined ? " quiet" : ""}">${box === undefined ? "not practised" : box >= 4 ? "solid" : "collected"}</span></div>
+    <div class="ridebar"><button class="x" id="ccX" aria-label="Close">✕</button><span class="sub grow">Character card</span><span class="chip${box === undefined ? " quiet" : ""}">${box === undefined ? "not practised" : box >= 4 ? "solid" : "collected"}</span></div>
     <div class="cc">
       <div class="cchead"><div class="hw cchw" id="ccHw" style="width:${S}px;height:${S}px"><span class="zh ccfall" lang="zh-Hant">${esc(ch)}</span></div>
         <div class="ccinfo"><div class="py ccpy">${esc(pinyin(d.num))}</div><b>${esc(d.de)}</b>${au.length ? `<button class="btn line" id="ccPlay">Listen</button>` : ""}<span class="cap" id="ccCap"></span></div></div>
       ${d.parts.length ? `<div class="parts">${d.parts.map(p => `<div class="part ${p[1] === "m" ? "m" : p[1] === "s" ? "s" : ""}"><b class="zh" lang="zh-Hant">${esc(p[0])}</b><span><em>${p[1] === "m" ? "Meaning part" : p[1] === "s" ? "Sound part" : "Part"}</em>${esc(p[1] === "s" ? pinyin(p[2]) : p[2])}</span></div>`).join("")}</div>` : ""}
       ${d.hint ? `<p class="cchint">${esc(d.hint)}</p>` : ""}
-      <div class="twin"><div><span class="eyebrow">Taiwan</span><b class="zh" lang="zh-Hant">${esc(ch)}</b></div><i class="arr">${d.s ? "→" : "="}</i><div><span class="eyebrow">Mainland</span><b class="zs" lang="zh-Hans">${esc(d.s || ch)}</b></div><p>${esc(twinNote(d))}</p></div>
+      <div class="twin"><div><b class="zh" lang="zh-Hant">${esc(ch)}</b><span class="sub">Taiwan</span></div><i class="arr">${d.s ? "→" : "="}</i><div><b class="zs" lang="zh-Hans">${esc(d.s || ch)}</b><span class="sub">Mainland</span></div><p>${esc(twinNote(d))}</p></div>
       <div class="faces"><div><b style="font-family:var(--f-zh)" lang="zh-Hant">${esc(ch)}</b><span>Sans, on screens</span></div><div><b style="font-family:var(--f-kai)" lang="zh-Hant">${esc(ch)}</b><span>Kai, like a brush</span></div><div><b style="font-family:var(--f-ming)" lang="zh-Hant">${esc(ch)}</b><span>Ming, in print</span></div></div>
-      ${fam.length ? `<div class="fam"><span class="eyebrow">Same building block</span><div class="dex">${fam.map(c => `<button class="dx" data-ch="${c}"><span class="zh" lang="zh-Hant">${esc(c)}</span></button>`).join("")}</div></div>` : ""}
+      ${fam.length ? `<div class="fam"><span class="sub">Characters with the same building block</span><div class="dex">${fam.map(c => `<button class="dx" data-ch="${c}"><span class="zh" lang="zh-Hant">${esc(c)}</span></button>`).join("")}</div></div>` : ""}
     </div>
     <p class="note" id="ccMsg" role="status"></p><div class="grow"></div>
     <div class="btnrow"><button class="btn line" id="ccAnim">Stroke order</button><button class="btn solid" id="ccPrac">Write it</button></div>
@@ -3326,7 +3346,7 @@ function openChar(ch){
     el.innerHTML = "";
     cardWriter = HanziWriter.create("ccHw", ch, {width:S, height:S, padding:10, strokeColor:cssVar("--ink"), radicalColor:cssVar("--red"), outlineColor:cssVar("--hair"), drawingColor:cssVar("--blue"), highlightColor:cssVar("--gold"), drawingWidth:20,
       strokeAnimationSpeed:1.3, delayBetweenStrokes:110, showHintAfterMisses:2, charDataLoader:(c, ok) => ok(HZD[c])});
-    if ($("ccCap")) $("ccCap").textContent = HZD[ch].strokes.length + " strokes" + (HZD[ch].radStrokes ? " · red: the radical dictionaries file it under" : "");
+    if ($("ccCap")) $("ccCap").textContent = HZD[ch].strokes.length + " strokes" + (HZD[ch].radStrokes ? ". Red marks the radical that dictionaries file it under." : "");
     return true;
   };
   loadHanzi().then(() => { if (DEX[ch] && $("ccHw")) mount(); }).catch(() => {});
@@ -3465,11 +3485,11 @@ function loopMix(n){
 function loopLesson(id){
   const st = LP[id]; if (!st || id === "hx") return null;
   const ws = C.vocab[id], pat = st.pat;
-  const cards = [{scene:st.scene, h:st.zh + " · " + pinyin(st.num), p:esc(st.fact), one:true, demo:[D(st.zh, pinyin(st.num) + " · " + st.en, st.au.filter(has), null, true)], p2:esc(st.d)}];
+  const cards = [{scene:st.scene, h:st.zh + " " + pinyin(st.num), p:esc(st.fact), one:true, demo:[Object.assign(D(st.zh, st.en, st.au.filter(has), null, true), {py:pinyin(st.num)})], p2:esc(st.d)}];
   for (let i = 0; i < ws.length; i += 6) cards.push({h:i ? "And a few more" : "New words", p:i ? "" : "Tap each word and repeat it aloud.", one:true, demo:ws.slice(i, i + 6).map(w => D(w[1] + "  " + pinyin(w[2], w[1]), (w[4] ? w[4] + " " : "") + w[3], vkeys(w).filter(has), null, true))});
   if (id === "h1") cards.push({h:pat.h, p:esc(pat.p), rules:pat.rules, one:true, demo:[350, 105, 14, 40].map(n => D(numZh(n) + "  " + numPy(n), String(n), numKeys(n), null, true)), p2:esc(pat.p2)});
   else { cards.push({h:pat.h, p:esc(pat.p), rules:pat.rules, p2:esc(pat.p2)});
-    cards.push({h:"Whole sentences", p:"Tap to listen. In the ride you build them yourself, word by word.", one:true, demo:st.sents.slice(0, 5).map((_, i) => { const s = sentOf(id, i); return D(s.zh + s.end, s.py + " · " + s.de, s.keys, null, true); })}); }
+    cards.push({h:"Whole sentences", p:"Tap to listen. In the ride you build them yourself, word by word.", one:true, demo:st.sents.slice(0, 5).map((_, i) => { const s = sentOf(id, i); return Object.assign(D(s.zh + s.end, s.de, s.keys, null, true), {py:s.py}); })}); }
   return cards;
 }
 
@@ -3520,7 +3540,7 @@ function openPostcard(h){
   const st = LP[h]; if (!st) return;
   if (!starsOf(h)) return toast("<b>Still on the way</b><br>Earn a star at " + esc(SID[h].code + " " + st.en) + " and this postcard arrives.", 3200);
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(st.en)}"><canvas class="scene" id="pcCanvas" width="100" height="48" style="border-radius:14px"></canvas>
-    <span class="eyebrow">Postcard · ${esc(SID[h].code)} · ${esc(st.en)}</span><h3><span lang="zh-Hant" class="zh">${esc(st.zh)}</span></h3><p class="py" style="color:var(--ink);font-size:20px">${esc(pinyin(st.num))}</p><p>${esc(st.fact)}</p>
+    <h3><span lang="zh-Hant" class="zh">${esc(st.zh)}</span></h3><p class="py" style="color:var(--ink);font-size:20px">${esc(pinyin(st.num))}</p><p class="sub">A postcard from ${esc(st.en)}, station ${esc(SID[h].code)}.</p><p>${esc(st.fact)}</p>
     <div class="btnrow"><button class="btn solid" id="pcPlay">Listen</button><button class="btn line" id="pcClose">Close</button></div></div></div>`;
   const c = $("pcCanvas"), x = c.getContext("2d"), boss = false;
   (function step(t){ if (!document.body.contains(c)) return; x.imageSmoothingEnabled = false; x.drawImage(bfBg(st.scene, boss, false), 0, 0); if (!stillMotion()) { bfFx(x, st.scene, t); sceneFx(x, st.scene, t, boss); requestAnimationFrame(step); } })(performance.now());
@@ -3529,8 +3549,8 @@ function openPostcard(h){
 }
 function renderLoop(nid){
   const ids = LORD.concat(["hx"]), done = ids.filter(h => starsOf(h) > 0).length, cur = ids.find(h => !starsOf(h)) || "hx", st = LP[cur];
-  $("net2").innerHTML = `<section class="pathhead"><canvas class="scene" data-scene="${st.scene}" width="100" height="34"></canvas><div class="ph"><span class="eyebrow"><span lang="zh-Hant" class="zh">環島</span> · huándǎo · around the island</span><h2>Island loop</h2><p>${done === ids.length ? "The loop is complete." : "Next stop: " + esc(st.en) + "."} Nine stops by train, each with its own landscape.</p></div></section>
-    <div class="maphead"><h2>Level 2</h2><span class="eyebrow num">${done} / ${ids.length} stations</span></div>
+  $("net2").innerHTML = `<section class="pathhead"><canvas class="scene" data-scene="${st.scene}" width="100" height="34"></canvas><div class="ph"><h2><span lang="zh-Hant" class="zh">環島</span> <span class="py">huándǎo</span></h2><p>Around the island. Nine stops by train, each with its own landscape. ${done === ids.length ? "The loop is complete." : "The next stop is " + esc(st.en) + "."}</p></div></section>
+    <div class="maphead"><h2>Level 2</h2><span class="sub num">${done} of ${ids.length} stations</span></div>
     ${isOpen("h1") ? "" : `<p class="note">${esc(lockWhy("h1"))}</p>`}
     <svg class="map" id="mapLoop" viewBox="0 0 360 540" role="group" aria-label="Island loop, level 2"></svg>
     <div class="sec"><h2>Postcards</h2><p>Every stop you clear sends you a postcard. ${done} of ${ids.length} received.</p>${postcards()}</div>`;
@@ -3577,10 +3597,10 @@ function rankCard(){
   const sc = rankScore(), i = rankNow(), t = rankTier(i), nx = i + 1 < RSTEPS.length ? RSTEPS[i + 1] : null, lo = RSTEPS[i], parts = rankParts();
   const best = parts.filter(p => p.v < 1).sort((a, b) => b.w * (1 - b.v) - a.w * (1 - a.v))[0];
   return `<section class="rank" style="--rk:${t.c};--rkd:${t.d}">
-    <div class="rkhead">${rankEmblem(i, 88)}<div><span class="eyebrow">Rank</span><h2>${rankName(i)}</h2><p><span lang="zh-Hant" class="zh">${t.zh}</span> ${t.py} · ${t.name.toLowerCase()}</p></div></div>
+    <div class="rkhead">${rankEmblem(i, 88)}<div><h2>${rankName(i)}</h2><p><span lang="zh-Hant" class="zh">${t.zh}</span> <span class="py">${t.py}</span> means ${t.name.toLowerCase()}.</p></div></div>
     <div class="rkbar" role="progressbar" aria-label="Progress to the next rank" aria-valuenow="${Math.round(sc)}" aria-valuemin="0" aria-valuemax="100"><b style="width:${nx === null ? 100 : Math.max(3, Math.min(100, (sc - lo) / (nx - lo) * 100)).toFixed(1)}%"></b></div>
     <p class="note"><b class="num" style="color:var(--ink)">${sc.toFixed(1)}%</b> completion. ${nx === null ? "The top of the ladder." : rankName(i + 1) + " starts at " + nx + "%."}</p>
-    <ul class="rkparts">${parts.map(p => `<li><span><b>${p.k}</b><small>${esc(p.t)}</small></span><i><b style="width:${(p.v * 100).toFixed(1)}%"></b></i><em class="num">${(p.v * p.w * 100).toFixed(1)}<small> / ${Math.round(p.w * 100)}</small></em></li>`).join("")}</ul>
+    <ul class="rkparts">${parts.map(p => `<li><span><b>${p.k}</b><small>${esc(p.t)}</small></span><i><b style="width:${(p.v * 100).toFixed(1)}%"></b></i><em class="num">${(p.v * p.w * 100).toFixed(1)}<small> of ${Math.round(p.w * 100)}</small></em></li>`).join("")}</ul>
     ${best ? `<p class="note">Fastest way up: ${esc(best.tip.toLowerCase())}. It is worth up to ${Math.round(best.w * (1 - best.v) * 100)} more points.</p>` : ""}
     <div class="ladder" aria-label="All ranks">${RTIERS.map((r, k) => `<span class="${Math.min(6, Math.floor(i / 3)) === k ? "on" : Math.floor(i / 3) > k ? "past" : ""}">${rankEmblem(k === 6 ? 18 : k * 3 + 2, 30)}<small>${r.name}<br><span class="num">${RSTEPS[k === 6 ? 18 : k * 3]}%</span></small></span>`).join("")}</div>
   </section>`;
@@ -3624,8 +3644,8 @@ function tripHtml(tr){
       <g class="triptrain${a ? "" : " solo"}"><g transform="scale(1.35)">${trainBody(cb)}</g></g>
     </svg>
     <canvas class="scene" id="tripScene" width="100" height="48"></canvas>
-    <span class="eyebrow"><span lang="zh-Hant" class="zh">下一站</span> · <span class="py" style="text-transform:none;letter-spacing:.02em;font-size:14.5px">xià yí zhàn</span> · next stop</span>
     <h2 class="triph">${esc(nm(b))}</h2>
+    <p class="sub"><span lang="zh-Hant" class="zh">下一站</span> <span class="py">xià yí zhàn</span> means next stop.</p>
     <p class="note" id="loadNote">Tap to skip</p></div></div>`;
 }
 function tripAnim(tr){
@@ -3739,10 +3759,10 @@ function storyQs(id){   // ten questions, from single words to whole lines
 function syRow(id, K, nid){
   const st = STORY[id], s = SID[id], R = syRoute(id), open = isOpen(id), n3 = starsOf(id), rec = state.story[id], t = today();
   let info;
-  if (!open) info = (ZOF[id] || 0) > zoneNow() ? "Opens in zone " + ZOF[id] : "Locked · first " + s.need.filter(n => !starsOf(n)).map(n => SID[n].code).join(", ");
+  if (!open) info = (ZOF[id] || 0) > zoneNow() ? "Opens in zone " + ZOF[id] : "Locked. First ride " + s.need.filter(n => !starsOf(n)).map(n => SID[n].code).join(", ");
   else if (rec && rec.due <= t) info = `<span class="flag">Read again</span>read ${rec.n}×`;
-  else if (rec) info = "Read " + rec.n + "× · due again in " + (rec.due - t) + (rec.due - t === 1 ? " day" : " days");
-  else { const cov = syCover(id, K); info = pct(cov.f) + "% of its words known" + (cov.fresh.length ? " · " + cov.fresh.length + " new" : ""); }
+  else if (rec) info = "Read " + rec.n + (rec.n === 1 ? " time" : " times") + ", due again in " + (rec.due - t) + (rec.due - t === 1 ? " day" : " days");
+  else { const cov = syCover(id, K); info = pct(cov.f) + "% of its words known" + (cov.fresh.length ? ", " + cov.fresh.length + " new" : ""); }
   return `<li class="${n3 ? "done" : open ? "open" : "locked"}${open && !n3 && id === nid ? " nxt" : ""}"><button class="stop" data-id="${id}" aria-label="${esc(s.code + " " + st.en + (open ? ", " + n3 + " of 3 stars" : ", locked"))}">
     <span class="nd">${state.at === id ? `<svg class="train" viewBox="-13 -8 26 16" width="26" height="16" aria-hidden="true">${trainBody(LINES[R.line].c)}</svg>` : ""}<i class="node">${open ? esc(s.code) : "–"}</i>${open ? `<span class="pips">${[0, 1, 2].map(i => `<b class="${i < n3 ? "on" : ""}"></b>`).join("")}</span>` : ""}</span>
     <canvas class="scene" data-scene="${st.scene}" width="100" height="48"></canvas>
@@ -3752,15 +3772,15 @@ function renderStory(){
   const RS = syRoutes(), rt = RS.includes(state.sroute) ? state.sroute : "tw", R = SROUTE[rt], ids = SY.order[rt], K = syKnown(), nid = nextStation();
   const done = id => starsOf(id) > 0, due = syDue().filter(id => STORY[id].route === rt), shown = Math.min(SY.facts.length, state.fact || 0);
   $("viewStory").innerHTML = `
-    <div class="pathhead" style="margin-top:0"><canvas class="scene" data-scene="${R.scene}" width="100" height="36"></canvas><div class="ph"><span class="eyebrow"><span class="zh" lang="zh-Hant">故事</span> · gùshi · stories</span><h2>Listen, read, speak</h2><p>Short dialogues built from the words you know, plus a few new ones.</p></div></div>
-    <div class="seg seg3${RS.length < 2 ? " hide" : ""}" id="syRoute" role="group" aria-label="Route" style="margin-top:12px">${RS.map(r => `<button data-rt="${r}" aria-pressed="${r === rt}"><span class="${r === "cn" ? "zh zs" : "zh"}" lang="${SROUTE[r].lang}">${SROUTE[r].zh}</span><small>${SROUTE[r].short} · ${SY.order[r].filter(done).length}/${SY.order[r].length}</small></button>`).join("")}</div>
+    <div class="pathhead" style="margin-top:0"><canvas class="scene" data-scene="${R.scene}" width="100" height="36"></canvas><div class="ph"><h2><span class="zh" lang="zh-Hant">故事</span> <span class="py">gùshi</span></h2><p>Stories. Short dialogues built from the words you know, plus a few new ones.</p></div></div>
+    <div class="seg seg3${RS.length < 2 ? " hide" : ""}" id="syRoute" role="group" aria-label="Route" style="margin-top:12px">${RS.map(r => `<button data-rt="${r}" aria-pressed="${r === rt}"><span class="${r === "cn" ? "zh zs" : "zh"}" lang="${SROUTE[r].lang}">${SROUTE[r].zh}</span><small>${SROUTE[r].short}, ${SY.order[r].filter(done).length} of ${SY.order[r].length}</small></button>`).join("")}</div>
     <div id="syBody">
-    <div class="maphead" style="margin-top:18px"><h2>${R.name}</h2><span class="eyebrow num">${ids.filter(done).length} / ${ids.length} stories</span></div>
-    <p class="note">${R.sub}. Each story takes about eight minutes.${rt === "cn" ? ` <button class="linkbtn" data-hz="s" style="display:inline;min-height:0">How the simplified shapes work</button>` : ""}</p>
+    <div class="maphead" style="margin-top:18px"><h2>${R.name}</h2><span class="sub num">${ids.filter(done).length} of ${ids.length} stories</span></div>
+    <p class="note">${R.sub}. Each story takes about eight minutes.${rt === "cn" ? ` <button class="linkbtn inline" data-hz="s">How the simplified shapes work</button>` : ""}</p>
     ${due.length ? `<button class="room sydue" id="syDueBtn"><canvas class="scene" data-scene="${STORY[due[0]].scene}" width="100" height="48"></canvas><span class="t"><b>Read again: ${due.length === 1 ? esc(STORY[due[0]].en) : due.length + " stories"}</b><small>Due today. The second reading runs at natural speed, and that is where the words settle.</small></span></button>` : ""}
     <ol class="strip" style="--c:${LINES[R.line].c}">${ids.map(id => syRow(id, K, nid)).join("")}</ol>
     <div class="sec"><h2>Culture notes</h2><p>Every story unlocks a note on the place or the custom behind it.</p>
-      <div class="notes">${ids.map(id => done(id) ? `<button class="notec" data-note="${id}"><canvas class="scene" data-scene="${STORY[id].scene}" width="100" height="48"></canvas><b class="${syZh(id)}" lang="${R.lang}">${esc(STORY[id].card.zh)}</b><span>${esc(STORY[id].card.t)}</span></button>` : `<div class="notec off"><canvas class="scene" data-scene="${STORY[id].scene}" width="100" height="48"></canvas><b>?</b><span>${esc(SID[id].code)} · locked</span></div>`).join("")}</div></div>
+      <div class="notes">${ids.map(id => done(id) ? `<button class="notec" data-note="${id}"><canvas class="scene" data-scene="${STORY[id].scene}" width="100" height="48"></canvas><b class="${syZh(id)}" lang="${R.lang}">${esc(STORY[id].card.zh)}</b><span>${esc(STORY[id].card.t)}</span></button>` : `<div class="notec off"><canvas class="scene" data-scene="${STORY[id].scene}" width="100" height="48"></canvas><b>?</b><span>${esc(SID[id].code)}, locked</span></div>`).join("")}</div></div>
     ${shown ? `<div class="sec"><h2>Did you know?</h2><p>${shown} of ${SY.facts.length} facts collected. A new one appears after every ride.</p><ul class="facts">${SY.facts.slice(0, shown).reverse().slice(0, 6).map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>` : ""}
     <div class="sec"><h2>Why stories</h2><ul class="rules sywhy">
       <li><b>Words you know</b><span>You follow a text when you know nearly all of its words. Each story is built from your stations, and its few new words are taught first.</span></li>
@@ -3780,7 +3800,7 @@ $("viewStory").addEventListener("click", e => {
 });
 function syNoteHtml(id, fold){
   const st = STORY[id], c = st.card, R = syRoute(id), rest = c.body.slice(1).map(p => `<p>${esc(p)}</p>`).join("");
-  return `<div class="cnote" style="--c:${LINES[R.line].c}"><canvas class="scene" data-scene="${st.scene}" width="100" height="30"></canvas><span class="eyebrow">Culture note · ${esc(SID[id].code)} ${esc(st.place)}</span><h3>${esc(c.t)}</h3>
+  return `<div class="cnote" style="--c:${LINES[R.line].c}"><canvas class="scene" data-scene="${st.scene}" width="100" height="30"></canvas><h3>${esc(c.t)}</h3><span class="sub">A culture note from ${esc(st.place)}, station ${esc(SID[id].code)}.</span>
     <div class="hz"><b class="${syZh(id)}" lang="${R.lang}">${esc(c.zh)}</b><span class="py">${esc(c.py || pinyin(c.num))}</span><small>${esc(c.de)}</small></div><p>${esc(c.body[0])}</p>${fold ? `<details><summary>Read on</summary>${rest}</details>` : rest}</div>`;
 }
 function openNote(id){
@@ -3793,14 +3813,14 @@ function openStory(id){
   const steps = (rec ? ["listen", "read", "quiz"] : ["words", "listen", "read", "speak", "quiz"]);
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(st.en)}">
     <canvas class="scene sheetscene" data-scene="${st.scene}" width="100" height="24"></canvas>
-    <span class="linetag eyebrow" style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:${LINES[s.line].c}"></i>${esc(LINES[s.line].name)} · ${esc(s.code)} · ${esc(st.place)}</span>
-    <h3><span class="${syZh(id)}" lang="${R.lang}">${esc(st.zh)}</span> · ${esc(st.en)}</h3><p>${esc(st.d)}</p>
-    ${open ? `<div class="kv"><div><b>${stars(n3)}</b><span>${state.best[id] !== undefined ? "best " + pct(state.best[id]) + "% · " : ""}${rec ? "read " + rec.n + "×" : "not read yet"}</span></div><div><b class="num">${pct(cov.f)}%</b><span>of its words known${cov.fresh.length ? ", " + cov.fresh.length + " taught first" : ""}</span></div></div>
+    <h3><span class="${syZh(id)}" lang="${R.lang}">${esc(st.zh)}</span></h3><p class="entitle">${esc(st.en)}</p>
+    <span class="linetag sub"><i class="dot" style="background:${LINES[s.line].c}"></i>${esc(LINES[s.line].name)}, station ${esc(s.code)}, ${esc(st.place)}</span><p>${esc(st.d)}</p>
+    ${open ? `<div class="kv"><div><b>${stars(n3)}</b><span>${state.best[id] !== undefined ? "best " + pct(state.best[id]) + "%, " : ""}${rec ? "read " + rec.n + (rec.n === 1 ? " time" : " times") : "not read yet"}</span></div><div><b class="num">${pct(cov.f)}%</b><span>of its words known${cov.fresh.length ? ", " + cov.fresh.length + " taught first" : ""}</span></div></div>
       ${cov.homes.length && cov.fresh.length > 10 && !rec ? `<p class="note">It gets easier after ${esc(cov.homes.map(h => SID[h].code).join(", "))}: several of its words are taught there.</p>` : ""}
       <ol class="sychips" aria-label="Steps">${steps.map((x, i) => `<li><i>${i + 1}</i>${SYSTEP[x]}</li>`).join("")}</ol>
       ${diffSeg()}
       <div class="btnrow"><button class="btn solid" id="syGo">${rec ? "Read again" : "Start"}</button>${rec ? `<button class="btn line" id="syQuiz">Quiz only</button>` : ""}</div>
-      ${n3 ? `<button class="btn line" id="syNote">Culture note · ${esc(st.card.t)}</button>` : ""}`
+      ${n3 ? `<button class="btn line" id="syNote">Read the culture note</button>` : ""}`
     : `<p><b style="color:var(--ink)">Locked.</b> ${esc(lockWhy(id))}</p>`}
     <button class="btn line" id="shClose">Close</button></div></div>`;
   mountScenes(ov); bindDiff(ov);
@@ -3831,7 +3851,7 @@ function syFrame(title, sub, body, foot){
   const s = sy, st = s.st;
   ov.innerHTML = `<div class="ride story" style="--c:${LINES[SID[s.id].line].c}"><div class="col">
     <div class="ridebar"><button class="x" id="syX" aria-label="Close">✕</button><ol class="sybar" aria-label="Step ${s.i + 1} of ${s.steps.length}">${s.steps.map((x, k) => `<li class="${k < s.i ? "done" : k === s.i ? "cur" : ""}"><i>${k + 1}</i>${SYSTEP[x]}</li>`).join("")}</ol></div>
-    <div class="qhead"><span class="eyebrow">${esc(SID[s.id].code)} · <span class="${syZh(s.id)}" lang="${syLg(s.id)}" style="font-size:15px;letter-spacing:0">${esc(st.zh)}</span> · ${esc(st.en)}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
+    <div class="qhead"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
     ${body}<div class="grow"></div>${foot}</div></div>`;
   mountScenes(ov);
   $("syX").onclick = () => { syStop(); closeOverlay(); };
@@ -3856,11 +3876,11 @@ async function syPlayFrom(from, onLine, onEnd){
 function syWords(){
   const s = sy, st = s.st, cn = st.route === "cn", cls = syZh(s.id), lg = syLg(s.id), fresh = s.cov.fresh.slice(0, 10);
   const twins = cn ? st.words.filter(t => SYW[t][3] && !fresh.includes(t)).slice(0, 10) : [];
-  const dm = t => `<button class="dm${st.focus.includes(t) ? " new" : ""}" data-t="${esc(t)}"><span class="p">${IC.play}</span><span><b><span class="${cls}" lang="${lg}">${esc(t)}</span><span class="py">${esc(syPy(t))}</span></b><small>${esc(SYW[t][1])}${cn && SYW[t][3] ? ` · Taiwan writes <span class="zh" lang="zh-Hant">${esc(SYW[t][3])}</span>` : ""}</small></span></button>`;
+  const dm = t => `<button class="dm${st.focus.includes(t) ? " new" : ""}" data-t="${esc(t)}"><span class="p">${IC.play}</span><span><b><span class="${cls}" lang="${lg}">${esc(t)}</span><span class="py">${esc(syPy(t))}</span></b><small>${esc(SYW[t][1])}${cn && SYW[t][3] ? `, Taiwan writes <span class="zh" lang="zh-Hant">${esc(SYW[t][3])}</span>` : ""}</small></span></button>`;
   syFrame(fresh.length ? "New words" : "Before you start", fresh.length ? "Tap each word and say it aloud. They come up in the story." : "You know every word of this story.",
     `${fresh.length ? `<div class="demo one sywords">${fresh.map(dm).join("")}</div>${s.cov.fresh.length > fresh.length ? `<p class="note">${s.cov.fresh.length - fresh.length} more are new to you. Tap them while you read.</p>` : ""}` : ""}
-     ${twins.length ? `<div class="card" style="gap:8px;padding:14px"><span class="eyebrow">Words you know, in their mainland shape</span><div class="twins">${twins.map(t => `<span><b class="zh zs" lang="zh-Hans">${esc(t)}</b><i class="arr">=</i><b class="zh" lang="zh-Hant">${esc(SYW[t][3])}</b></span>`).join("")}</div></div>` : ""}
-     <div class="card sytip" style="gap:8px;padding:14px"><span class="eyebrow">Pattern in this story</span><h2><span class="${cls}" lang="${lg}">${esc(st.tip[0])}</span></h2><p>${esc(st.tip[1])}</p></div>`,
+     ${twins.length ? `<div class="card" style="gap:8px;padding:14px"><p class="sub">Words you know, in their mainland shape.</p><div class="twins">${twins.map(t => `<span><b class="zh zs" lang="zh-Hans">${esc(t)}</b><i class="arr">=</i><b class="zh" lang="zh-Hant">${esc(SYW[t][3])}</b></span>`).join("")}</div></div>` : ""}
+     <div class="card sytip" style="gap:8px;padding:14px"><h2><span class="${cls}" lang="${lg}">${esc(st.tip[0])}</span></h2><p class="sub">A pattern in this story.</p><p>${esc(st.tip[1])}</p></div>`,
     `<div class="btnrow"><button class="btn solid" id="syNext">Next: listen</button></div>`);
   ov.querySelectorAll(".sywords .dm").forEach(b => b.onclick = () => Aud.play([SYW[b.dataset.t][2]], 1, 0, true));
   $("syNext").onclick = () => syGo(1);
@@ -3874,7 +3894,7 @@ function syListen(){
      <div class="lndots" id="syDots" aria-hidden="true">${st.lines.map(() => "<b></b>").join("")}</div>
      ${sySpeedSeg(s)}
      <div class="playrow"><button class="play" id="syPlay" aria-label="Play the dialogue">${IC.play}</button></div>
-     <div class="card sygist"><span class="eyebrow">Listen for this</span><h2 class="q">${esc(st.gist[0])}</h2>
+     <div class="card sygist"><h2 class="q">${esc(st.gist[0])}</h2><p class="sub">Listen for the answer.</p>
        <div class="opts" id="syOpts">${s.gopts.map((o, k) => `<button class="opt" data-k="${k}"${s.heard ? "" : " disabled"}><span class="m">${esc(o)}</span></button>`).join("")}</div>
        <p class="note" id="syMsg" role="status">${s.gist !== null ? "Right. On to the text." : s.heard ? "What is going on?" : "The answers unlock once the dialogue has played through."}</p>
        ${s.heard ? "" : `<button class="linkbtn" id="sySkip">Answer without listening</button>`}</div>`,
@@ -3927,7 +3947,7 @@ function sySpeak(){
   if (!idx.length) return syGo(1);
   const sh = s.sh, l = st.lines[idx[sh.k]], last = sh.k >= idx.length - 1, R = ["Listen", "Speak along, slowly", "Speak along, at full speed"];
   syFrame("Say it aloud", "Speak together with the voice, like a shadow. Nobody is listening, so be loud.",
-    `<div class="card sysay"><span class="eyebrow">Line ${sh.k + 1} of ${idx.length} · <span class="${cls}" lang="${lg}" style="font-size:15px;letter-spacing:0">${esc(st.who[l[0]][0])}</span></span>
+    `<div class="card sysay"><span class="sub">Line ${sh.k + 1} of ${idx.length}, spoken by <span class="${cls}" lang="${lg}">${esc(st.who[l[0]][0])}</span></span>
        <div class="sayzh ${cls}" lang="${lg}">${esc(syText(l))}</div><div class="py saypy">${esc(syLinePy(l))}</div><p class="en">${esc(l[3])}</p>
        <ol class="rounds">${R.map((x, r) => `<li class="${r < sh.round ? "done" : r === sh.round ? "cur" : ""}"><i>${r < sh.round ? "✓" : r + 1}</i>${x}</li>`).join("")}</ol>
        <button class="play" id="syPlay" aria-label="Play">${IC.play}</button><span class="cap" id="syCap">${sh.round >= 3 ? "Once more, or move on." : "Round " + (sh.round + 1) + " of 3"}</span></div>`,
@@ -3947,13 +3967,13 @@ function syFinish(r, st, t){
   if (syLast && syLast.id === r.id) {
     const rec = state.story[r.id] = state.story[r.id] || {n:0, due:0}; rec.n++; rec.due = t + SYGAP[Math.min(SYGAP.length - 1, rec.n - 1)]; rec.last = t;
     syLast.look.forEach(w => { const k = "sw|" + w; if (SYHOME[w] && !state.srs[k]) state.srs[k] = [0, t]; });
-    h += `<div class="fact"><span class="eyebrow">Next reading</span><p>${rec.n === 1 ? "First reading done." : "Reading " + rec.n + " done."} This story is due again in ${rec.due - t} days${syLast.look.length ? ". The " + syLast.look.length + (syLast.look.length === 1 ? " word" : " words") + " you looked up will come back in your reviews" : ""}.</p></div>`;
+    h += `<div class="fact"><p>${rec.n === 1 ? "First reading done." : "Reading " + rec.n + " done."} This story is due again in ${rec.due - t} days${syLast.look.length ? ". The " + syLast.look.length + (syLast.look.length === 1 ? " word" : " words") + " you looked up will come back in your reviews" : ""}.</p></div>`;
     syLast = null;
   }
   if (st > 0 && (state.story[r.id] || {n:0}).n <= 1) h += syNoteHtml(r.id, true);   // the note comes with the first reading; later readings get a fact like every other ride
   return h;
 }
-function syFact(){ const i = (state.fact || 0) % SY.facts.length; state.fact = (state.fact || 0) + 1; return `<div class="fact"><span class="eyebrow">Did you know?</span><p>${esc(SY.facts[i])}</p></div>`; }
+function syFact(){ const i = (state.fact || 0) % SY.facts.length; state.fact = (state.fact || 0) + 1; return `<div class="fact"><p><b>Did you know?</b> ${esc(SY.facts[i])}</p></div>`; }
 function syHello(){   // once, for players who come back to a new tab
   if (state.seen7) return; state.seen7 = 1;
 }
@@ -4122,7 +4142,7 @@ function v9Finish(r, st, acc){   // called when an exercise ends: counters for t
     rows += `<div class="crow ${ok ? "good" : "bad"}"><i>${ok ? CHECK : "!"}</i><div><b>${ok ? (L >= LMAX ? "Visit passed" : "Level " + (L + 1) + " is unlocked") : "Not passed yet"}</b><span>${ok ? (L >= LMAX ? esc(x.en) + " is at the top level." : c.bal >= cost ? "You have the " + fmtC(cost) + " fares it costs." : "It costs " + fmtC(cost) + " fares. You have " + fmtC(c.bal) + ".") : "A visit needs " + Math.round(need * 100) + "% on the first try. The words will come back in your reviews."}</span></div></div>`;
     if (ok && L < LMAX && c.bal >= cost) rows += `<button class="btn primary" data-cityup="${visit}">Upgrade for ${fmtC(cost)}</button>`; }
   if (lan) { const won = r.ok >= 2; if (won) { n.ln = (n.ln || 0) + 1; const P30 = Math.round(15 * P * wishMult());
-      rows += `<div class="wish" id="wishBox"><span class="eyebrow">Make a wish · <span class="zh" lang="zh-Hant">許願</span> xǔyuàn</span><div class="wishes">
+      rows += `<div class="wish" id="wishBox"><span class="sub">Make a wish, <span class="zh" lang="zh-Hant">許願</span> <span class="py">xǔyuàn</span>.</span><div class="wishes">
         <button data-wish="1" data-v="${P30}"><b class="zh" lang="zh-Hant">${CLAB.w1[0]}</b><i class="py">${pinyin(CLAB.w1[1])}</i><span>+${fmtC(P30)} fares</span></button>
         <button data-wish="2"><b class="zh" lang="zh-Hant">${CLAB.w2[0]}</b><i class="py">${pinyin(CLAB.w2[1])}</i><span>+${Math.round(10 * wishMult())} min of service</span></button>
         <button data-wish="3"><b class="zh" lang="zh-Hant">${CLAB.w3[0]}</b><i class="py">${pinyin(CLAB.w3[1])}</i><span>Double fares on your next ${depotLv("fes") >= 2 ? "two exercises" : "exercise"}</span></button></div></div>`; }
@@ -4304,10 +4324,10 @@ DRILL.lantern = {id:"lantern", name:"Sky lantern", city:1};
 let cityFresh = null, citySig = "", lanAt = 0, lanSeen = 0;
 const citySigNow = () => { const c = state.city; return CITY.map(x => lmState(x).k[0]).join("") + DEPOT.map(u => depotState(u).k[0]).join("") + (c.q > 0 ? 1 : 0) + (cityRun() ? 1 : 0) + Math.floor(hourNow()) + dueKeys().length; };
 function lmLine(x){   // one line under a landmark's name: the next thing to do there
-  const c = state.city, L = cityLv(x.id), s = lmState(x), shut = L && !lmOpen(x, hourNow()) ? " · closed until " + hh(x.hrs[0]) : "";
+  const c = state.city, L = cityLv(x.id), s = lmState(x), shut = L && !lmOpen(x, hourNow()) ? ", closed until " + hh(x.hrs[0]) : "";
   if (s.k === "zone") return "Opens in zone " + x.zone;
-  if (s.k === "build") return "Ready to build · 3 new words";
-  if (!L) return fmtC(s.cost) + " fares · " + fmtC(Math.ceil(s.cost - c.bal)) + " to go";
+  if (s.k === "build") return "Ready to build, with three new words";
+  if (!L) return fmtC(s.cost) + " fares, " + fmtC(Math.ceil(s.cost - c.bal)) + " to go";
   if (s.k === "max") return "Top level" + shut;
   if (s.k === "visit") return "Visit to unlock level " + (L + 1) + shut;
   if (s.k === "up") return "Ready for level " + (L + 1) + shut;
@@ -4331,9 +4351,9 @@ function renderCity(enter){
       <div class="cgauge" role="progressbar" aria-label="Memory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sp * 100)}"><b style="width:${Math.max(4, Math.round(sp * 100))}%"></b></div>
       <div class="csrow why"><span>${!p.n ? "Every fare is scaled by what you remember. Finish a stop and it starts to count." : p.late ? p.late + (p.late === 1 ? " overdue item cuts" : " overdue items cut") + " every fare to " + Math.round(sp * 100) + "%. A review brings " + (p.late === 1 ? "it" : "them") + " back." : due ? "Everything you know is at full strength. " + due + (due === 1 ? " item is" : " items are") + " due today." : "Everything you know is at full strength."}</span>${due ? `<button class="btn ${p.late ? "solid" : "line"}" id="cityReview">Review</button>` : ""}</div></section>
     <div class="cacts">
-      <button class="cact${c.q > 0 ? " hot" : ""}" id="cityCounter"><i>${TICKET}</i><b>Ticket counter</b><span><span class="zh" lang="zh-Hant">${CLAB.counter[0]}</span> · ${c.q > 0 ? c.q + " waiting" : "nobody waiting"}</span></button>
-      <button class="cact${ready ? " hot" : ""}" id="cityDepot"><i>${WRENCH}</i><b>Depot</b><span><span class="zh" lang="zh-Hant">${CLAB.depot[0]}</span> · ${ready ? ready + " ready" : depotSum() + " of " + DEPOTMAX}</span></button></div>
-    <div class="sec"><div class="maphead" style="margin:0"><h2>Landmarks</h2><span class="eyebrow num">${got.length} of ${CITY.length} · ${cityWordsKnown()} of ${Object.keys(CWORD).length} words</span></div>
+      <button class="cact${c.q > 0 ? " hot" : ""}" id="cityCounter"><i>${TICKET}</i><b>Ticket counter</b><span><span class="zh" lang="zh-Hant">${CLAB.counter[0]}</span> ${c.q > 0 ? c.q + " waiting" : "nobody waiting"}</span></button>
+      <button class="cact${ready ? " hot" : ""}" id="cityDepot"><i>${WRENCH}</i><b>Depot</b><span><span class="zh" lang="zh-Hant">${CLAB.depot[0]}</span> ${ready ? ready + " ready" : depotSum() + " of " + DEPOTMAX}</span></button></div>
+    <div class="sec"><div class="maphead" style="margin:0"><h2>Landmarks</h2><span class="sub num">${got.length} of ${CITY.length} built</span></div>
       <div class="clist">${CITY.map(x => { const L = cityLv(x.id), s = lmState(x), hot = s.k === "build" || s.k === "up";
         return `<button class="clm${L ? " own" : ""}${hot ? " hot" : ""}${s.k === "zone" ? " far" : ""}" data-lm="${x.id}" aria-label="${esc(x.en + ", " + (L ? "level " + L : "not built") + ". " + lmLine(x))}">${cityThumb(x.id, 52)}<span class="t"><b><span class="zh" lang="zh-Hant">${esc(x.zh)}</span>${esc(x.s)}</b><small>${esc(lmLine(x))}</small>${L ? wdots(x) : ""}</span><em class="num${hot ? " go" : s.k === "visit" ? " quiz" : ""}">${L ? "Lv " + L : s.k === "zone" ? "Zone " + x.zone : fmtC(s.cost)}</em></button>`; }).join("")}</div></div>
     <button class="linkbtn" id="cityHow">How the city works</button>`;
@@ -4377,19 +4397,19 @@ function openLandmark(id, just){
   const need = L >= 9 ? 100 : L >= 8 ? 90 : 80;
   let act = "";
   if (s.k === "zone") act = `<p class="note">Opens in zone ${x.zone}. You are in zone ${Math.min(zoneNow(), ZONES.length)}.</p>`;
-  else if (!L) act = `<button class="btn primary" id="lmBuild"${s.k === "build" ? "" : " disabled"}>${s.k === "build" ? "Build for " + fmtC(s.cost) : fmtC(s.cost) + " fares · " + fmtC(Math.ceil(s.cost - c.bal)) + " to go"}</button>`;
+  else if (!L) act = `<button class="btn primary" id="lmBuild"${s.k === "build" ? "" : " disabled"}>${s.k === "build" ? "Build for " + fmtC(s.cost) : fmtC(s.cost) + " fares, " + fmtC(Math.ceil(s.cost - c.bal)) + " to go"}</button>`;
   else if (s.k === "max") act = `<p class="note">Top level. A visit is still good practice.</p><button class="btn line" id="lmVisit">Visit again</button>`;
-  else if (s.k === "visit") act = `<button class="btn primary" id="lmVisit">Visit · ${Math.min(12, n * 2)} questions</button><p class="note">Pass with ${need}% and level ${L + 1} unlocks${L < 5 ? ", with a new word" : ""}. It then costs ${fmtC(s.cost)} fares${L + 1 === 5 || L + 1 === LMAX ? " and doubles the passengers of this landmark" : ""}.</p>`;
-  else act = `<button class="btn primary" id="lmBuild"${s.k === "up" ? "" : " disabled"}>${s.k === "up" ? "Level " + (L + 1) + " for " + fmtC(s.cost) : "Level " + (L + 1) + " · " + fmtC(s.cost) + " fares · " + fmtC(Math.ceil(s.cost - c.bal)) + " to go"}</button><button class="btn line" id="lmVisit">Practise the words</button>`;
+  else if (s.k === "visit") act = `<button class="btn primary" id="lmVisit">Visit</button><p class="note">${Math.min(12, n * 2)} questions. Pass with ${need}% and level ${L + 1} unlocks${L < 5 ? ", with a new word" : ""}. It then costs ${fmtC(s.cost)} fares${L + 1 === 5 || L + 1 === LMAX ? " and doubles the passengers of this landmark" : ""}.</p>`;
+  else act = `<button class="btn primary" id="lmBuild"${s.k === "up" ? "" : " disabled"}>${s.k === "up" ? "Level " + (L + 1) + " for " + fmtC(s.cost) : "Level " + (L + 1) + " costs " + fmtC(s.cost) + " fares, " + fmtC(Math.ceil(s.cost - c.bal)) + " to go"}</button><button class="btn line" id="lmVisit">Practise the words</button>`;
   const pull = L ? lmRiders(x, L) : lmRiders(x, 1), nxt = L && L < LMAX ? lmRiders(x, L + 1) - lmRiders(x, L) : 0;
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet lm" role="dialog" aria-modal="true" aria-label="${esc(x.en)}">
     <div class="lmart">${cityThumb(id, 108)}${L ? `<span class="lvb num">Level ${L}</span>` : ""}</div>
-    <span class="eyebrow">${just ? (L === 1 ? "Built" : "Level " + L + " reached") : L ? "Landmark" : "Not built yet"}${x.hrs ? " · " + hh(x.hrs[0]) + " to " + hh(x.hrs[1]) + (L && !open ? " · closed now" : "") : " · always open"}</span>
     <div class="lmword"><b class="zh" lang="zh-Hant">${esc(x.zh)}</b>${has(hw.au) ? `<button class="play small" id="lmPlay" data-cw="${esc(x.zh)}" aria-label="Play ${esc(x.zh)}">${IC.play}</button>` : ""}</div>
-    <p class="lmpy"><span class="py">${esc(x.py)}</span> · ${esc(x.en)}</p>
+    <p class="lmpy"><span class="py">${esc(x.py)}</span>, ${esc(x.en)}</p>
+    <p class="sub">${just ? (L === 1 ? "Built. " : "Level " + L + " reached. ") : L ? "" : "Not built yet. "}${x.hrs ? "Open from " + hh(x.hrs[0]) + " to " + hh(x.hrs[1]) + "." + (L && !open ? " Closed now." : "") : "Always open."}</p>
     <p>${esc(x.fact)}</p>
     <div class="lmkv"><div><b class="num">${L ? "+" : ""}${fmtC(Math.max(1, pull))}${L && id !== "mrt" && !open ? " ÷ 2" : ""}</b><span>${L ? "passengers" : "passengers at level 1"}</span></div><div><b class="num">${L >= LMAX ? "max" : L ? "+" + fmtC(Math.max(1, nxt)) : cwOpenN(1)}</b><span>${L >= LMAX ? "level " + LMAX : L ? "more at level " + (L + 1) : "words to start with"}</span></div></div>
-    <div class="maphead" style="margin:2px 0 0"><h2 style="font-size:17px">Words</h2><span class="eyebrow num">${L ? n - 1 : 0} of 6</span></div>
+    <div class="maphead" style="margin:2px 0 0"><h2 style="font-size:17px">Words</h2><span class="sub num">${L ? n - 1 : 0} of 6</span></div>
     <ul class="cwl">${words}</ul>
     ${act}
     <button class="btn line" id="shClose">${just ? "Nice" : "Close"}</button></div></div>`;
@@ -4405,11 +4425,12 @@ function openLandmark(id, just){
 function openDepot(){
   const c = state.city;
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet depot" role="dialog" aria-modal="true" aria-label="Depot">
-    <span class="eyebrow"><span class="zh" lang="zh-Hant">${CLAB.depot[0]}</span> ${pinyin(CLAB.depot[1])} · ${depotSum()} of ${DEPOTMAX}</span><h3>Depot</h3>
+    <h3>Depot</h3>
+    <p class="sub"><span class="zh" lang="zh-Hant">${CLAB.depot[0]}</span> <span class="py">${pinyin(CLAB.depot[1])}</span>. ${depotSum()} of ${DEPOTMAX} levels bought.</p>
     <p>Upgrades for the whole line. You have <b class="num">${fmtC(c.bal)}</b> fares.</p>
     <ul class="dpl">${DEPOT.map(u => { const L = depotLv(u.id), s = depotState(u);
       return `<li class="${s.k}"><div class="dh"><b><span class="zh" lang="zh-Hant">${u.zh}</span>${esc(u.en)}</b><span class="pips" aria-label="Level ${L} of ${u.max}">${Array.from({length:u.max}, (_, i) => `<i class="${i < L ? "on" : ""}"></i>`).join("")}</span></div>
-        <small><span class="py">${u.py}</span> · ${esc(u.d(Math.max(1, L)))}</small>${L && L < u.max ? `<small class="nx">Next: ${esc(u.d(L + 1))}</small>` : ""}
+        <small><span class="py">${u.py}</span></small><small>${esc(u.d(Math.max(1, L)))}</small>${L && L < u.max ? `<small class="nx">Next: ${esc(u.d(L + 1))}</small>` : ""}
         ${s.k === "max" ? `<em>Complete</em>` : s.k === "lock" ? `<em>${esc(s.need)}</em>` : `<button class="btn ${s.k === "buy" ? "solid" : "line"}" data-up="${u.id}"${s.k === "buy" ? "" : " disabled"}>${s.k === "buy" ? "Buy for " + fmtC(s.cost) : fmtC(s.cost) + " fares"}</button>`}</li>`; }).join("")}</ul>
     <button class="btn line" id="shClose">Close</button></div></div>`;
   $("scrim").onclick = e => { if (e.target.id === "scrim") { ov.innerHTML = ""; renderCity(); } };
@@ -4435,7 +4456,7 @@ function openCounter(){
   const c = state.city; if (!c) return;
   tk = {pool:counterPool(), i:0, combo:0, best:0, sold:0, miss:0, fare:0, q:null, lock:false, t0:0};
   ov.innerHTML = `<div class="ride tkr"><div class="col">
-    <div class="ridebar"><button class="x" id="tkX" aria-label="Close">✕</button><span class="eyebrow grow"><span class="zh" lang="zh-Hant">${CLAB.counter[0]}</span> · Ticket counter</span><span class="combo" id="tkCombo"></span></div>
+    <div class="ridebar"><button class="x" id="tkX" aria-label="Close">✕</button><span class="sub grow"><span class="zh" lang="zh-Hant">${CLAB.counter[0]}</span> Ticket counter</span><span class="combo" id="tkCombo"></span></div>
     <div class="tkq" id="tkQueue" aria-live="polite"></div>
     <div id="tkBody" class="tkbody"></div>
     <div class="grow"></div>
@@ -4469,7 +4490,7 @@ function counterAnswer(k){
   Aud.sfx(!ok ? "no" : [5, 10, 20].includes(tk.combo) ? "combo" : "ok");
   $("tkAns").querySelectorAll(".opt").forEach(b => { const i = +b.dataset.k; b.disabled = true; if (i === q.answer) b.classList.add("ok"); else if (i === k) b.classList.add("no"); });
   const rv = q.reveal || {};
-  $("tkFb").innerHTML = `<span class="${ok ? "ok" : "no"}">${ok ? `${TICKET}<b class="num">+${fmtC(f)}</b>` : `<b>Not quite</b>`}</span><span class="rv">${rv.zh ? `<b class="${q.hans ? "zs" : "zh"}" lang="${q.hans ? "zh-Hans" : "zh-Hant"}">${esc(rv.zh)}</b>` : ""}<i class="py">${esc(rv.py || "")}</i>${rv.de ? " · " + esc(rv.de) : ""}</span>`;
+  $("tkFb").innerHTML = `<span class="${ok ? "ok" : "no"}">${ok ? `${TICKET}<b class="num">+${fmtC(f)}</b>` : `<b>Not quite</b>`}</span><span class="rv">${rv.zh ? `<b class="${q.hans ? "zs" : "zh"}" lang="${q.hans ? "zh-Hans" : "zh-Hant"}">${esc(rv.zh)}</b>` : ""}<i class="py">${esc(rv.py || "")}</i>${rv.de ? ", " + esc(rv.de) : ""}</span>`;
   $("tkCombo").textContent = tk.combo >= 2 ? "Combo " + tk.combo : ""; $("tkCombo").classList.toggle("hot", tk.combo >= 5);
   $("tkSold").textContent = tk.sold + (tk.sold === 1 ? " ticket sold" : " tickets sold"); $("tkFare").innerHTML = TICKET + "+" + fmtC(tk.fare);
   { const first = $("tkQueue").querySelector("i.first"); if (first) first.classList.add(ok ? "go" : "off"); }
@@ -4493,7 +4514,7 @@ function openCityHow(){
       <li><i>${WRENCH.replace("tki", "")}</i><div><b>Counter, depot, lanterns</b><span>The counter sells one ticket per word you know. The depot upgrades the whole line. A sky lantern over the city is worth a wish if you get two of its three questions right.</span></div></li>
     </ul>
     <p class="note">The city keeps your own time: shops close, rush hour pays ×${rushMult()}, and the last train leaves at midnight. Every medal adds 1% to all fares${medalCount() ? ", " + medalCount() + "% so far" : ""}.</p>
-    ${rows.length ? `<div class="ledger"><span class="eyebrow">Fares earned · ${fmtC(c.tot || 0)}</span>${rows.map(r => `<div><span>${r[1]}</span><b class="num">${fmtC(s[r[0]])}</b></div>`).join("")}</div>` : ""}
+    ${rows.length ? `<div class="ledger"><span class="sub">You have earned ${fmtC(c.tot || 0)} fares.</span>${rows.map(r => `<div><span>${r[1]}</span><b class="num">${fmtC(s[r[0]])}</b></div>`).join("")}</div>` : ""}
     <button class="btn line" id="shClose">Close</button></div></div>`;
   $("scrim").onclick = e => { if (e.target.id === "scrim") ov.innerHTML = ""; };
   $("shClose").onclick = () => { ov.innerHTML = ""; };
@@ -4645,7 +4666,7 @@ const AWSEC = [
 ];
 const AWGRP = {}; AWSEC.forEach(s => s[1].forEach(g => g.ids.forEach(id => { AWGRP[id] = g; })));
 const awFrac = id => { const x = AWX[id]; if (!x) return state.badges[id] ? 1 : 0; return Math.max(0, Math.min(1, x.val() / x.goal)); };
-const awText = id => { const x = AWX[id]; return x ? big(Math.min(Math.floor(x.val()), x.goal)) + " / " + big(x.goal) : ""; };
+const awText = id => { const x = AWX[id]; return x ? big(Math.min(Math.floor(x.val()), x.goal)) + " of " + big(x.goal) : ""; };
 function medal(id, size, pip){
   const m = MEDAL[id] || ["星", "", "", "gold"], c = MCOL[m[3]], got = !!state.badges[id], hans = id === "js", two = m[0].length > 1, x = AWX[id], np = pip === false ? 0 : (x && x.pip) || 0;
   const ch = `<text x="32" y="${two ? 39 : 42}" text-anchor="middle" lang="${hans ? "zh-Hans" : "zh-Hant"}" style="font-family:var(${hans ? "--f-zhs" : "--f-zh"});font-weight:700;font-size:${two ? 19 : 27}px;`;
@@ -4671,11 +4692,11 @@ function renderAwards(){
   { const k = Object.keys(state.badges).length; if (state.aseen !== k) { state.aseen = k; if (booted) { saveLocal(); pushCloud(); } } }
   $("viewAwards").innerHTML = `
     <button class="rkrow" id="awRank" style="--rk:${t.c};--rkd:${t.d}" aria-label="Rank: ${rankName(i)}. Show the ladder">${rankEmblem(i, 62)}
-      <span class="t"><span class="eyebrow">Rank</span><b>${rankName(i)}</b><i class="rkbar"><b style="width:${nx === null ? 100 : Math.max(3, Math.min(100, (sc - lo) / (nx - lo) * 100)).toFixed(1)}%"></b></i><small class="num">${sc.toFixed(1)}% completion${nx === null ? "" : " · " + rankName(i + 1) + " at " + nx + "%"}</small></span>
+      <span class="t"><b>${rankName(i)}</b><i class="rkbar"><b style="width:${nx === null ? 100 : Math.max(3, Math.min(100, (sc - lo) / (nx - lo) * 100)).toFixed(1)}%"></b></i><small class="num">${sc.toFixed(1)}% of the game completed.${nx === null ? "" : " " + rankName(i + 1) + " starts at " + nx + "%."}</small></span>
       <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5.500 l6.500,6.500 l-6.500,6.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="awnote">Every medal adds 1% to the fares of your city${feat("city") ? "" : ", once it opens"}. <b class="num">+${n}%</b> so far.</p>
     ${near.length ? `<div class="sec"><div class="maphead" style="margin:0"><h2>Almost there</h2></div><div class="awnear">${near.map(a => `<button data-aw="${a[0][0]}">${medal(a[0][0], 44)}<span><b>${esc(a[0][1])}</b><i class="mbar"><i style="width:${Math.round(a[1] * 100)}%"></i></i><small class="num">${awText(a[0][0])}</small></span></button>`).join("")}</div></div>` : ""}
-    ${AWSEC.map(s => { const ids = s[1].flatMap(g => g.ids); return `<div class="sec"><div class="maphead" style="margin:0"><h2>${s[0]}</h2><span class="eyebrow num">${ids.filter(id => state.badges[id]).length} / ${ids.length}</span></div><div class="medals">${s[1].map(grpTile).join("")}</div></div>`; }).join("")}`;
+    ${AWSEC.map(s => { const ids = s[1].flatMap(g => g.ids); return `<div class="sec"><div class="maphead" style="margin:0"><h2>${s[0]}</h2><span class="sub num">${ids.filter(id => state.badges[id]).length} of ${ids.length}</span></div><div class="medals">${s[1].map(grpTile).join("")}</div></div>`; }).join("")}`;
 }
 function openAward(id){
   const g = AWGRP[id] || G(BADGE[id][1], [id]), many = g.ids.length > 1, got = g.ids.filter(k => state.badges[k]), next = g.ids.find(k => !state.badges[k]);
@@ -4686,7 +4707,7 @@ function openAward(id){
     <h3>${esc(many ? g.t : b[1])}</h3>
     ${many ? `<p>${got.length} of ${g.ids.length} earned.${next ? " Next: " + esc(BADGE[next][2].charAt(0).toLowerCase() + BADGE[next][2].slice(1)) + "." : ""}</p>` : `<p>${esc(b[2])}</p><p class="note">${state.badges[head] ? "Earned on " + dayText(state.badges[head]) + "." : "Not earned yet."}</p>`}
     ${x ? `<div class="awprog">${bar(next)}<small class="num">${awText(next)}</small></div>` : ""}
-    ${m ? `<div class="awch"><b class="${head === "js" ? "zs" : "zh"}" lang="${head === "js" ? "zh-Hans" : "zh-Hant"}">${m[0]}</b><span><span class="py">${m[1]}</span> · ${esc(m[2])}</span></div>` : ""}
+    ${m ? `<div class="awch"><b class="${head === "js" ? "zs" : "zh"}" lang="${head === "js" ? "zh-Hans" : "zh-Hant"}">${m[0]}</b><span><span class="py">${m[1]}</span>, ${esc(m[2])}</span></div>` : ""}
     ${many ? `<ul class="awl">${g.ids.map(k => { const e = state.badges[k]; return `<li class="${e ? "got" : k === next ? "awnx" : ""}">${medal(k, 40)}<div><b>${esc(BADGE[k][1])}</b><small>${e ? "Earned on " + dayText(e) : esc(BADGE[k][2])}</small></div>${e ? `<i class="ck">${CHECK}</i>` : AWX[k] && k === next ? `<em class="num">${awText(k)}</em>` : ""}</li>`; }).join("")}</ul>` : ""}
     <button class="btn line" id="shClose">Close</button></div></div>`;
   $("scrim").onclick = e => { if (e.target.id === "scrim") ov.innerHTML = ""; };
@@ -4744,7 +4765,7 @@ function renderHeader(){
   $("chipStreak").classList.toggle("hide", st === 0);
   $("xpbar").style.width = pct((state.xp - a) / (b - a)) + "%";
   $("xpbarWrap").setAttribute("aria-valuenow", pct((state.xp - a) / (b - a)));
-  $("xptxt").textContent = titleOf(lv) + " · " + state.xp + " / " + b + " XP";
+  $("xptxt").textContent = titleOf(lv) + ", " + state.xp + " of " + b + " XP";
 }
 function renderTabs(){
   const on = TABS.filter(t => tabOn(t[0])).length;
@@ -4755,19 +4776,17 @@ function renderTabs(){
     b.classList.toggle("due", show && n !== curTab && (n === "map" ? feat("story") && syDue().length > 0 : n === "city" ? cityCanBuild() : n === "awards" ? Object.keys(state.badges).length > (state.aseen === undefined ? 1e9 : state.aseen) : false)); });
 }
 function renderTitle(){
-  const zn = zoneNow(), lv = levelOf(state.xp);
-  $("ltEyebrow").textContent = curTab === "today" ? new Date().toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"})
-    : curTab === "map" ? (zn > ZONES.length ? "Every zone open" : "Zone " + zn + " of " + ZONES.length)
-    : curTab === "city" ? (g => g[0] + " · " + pinyin(g[1]) + " · " + g[2])(greet())
-    : curTab === "awards" ? medalCount() + " of " + BADGES.length + " medals"
-    : curTab === "rpg" ? "Level " + lv + " · " + titleOf(lv) : "Progress and settings";
+  /* a title stands alone. Two tabs add one plain sentence under it: the greeting of the hour, and the count of medals */
+  const sub = curTab === "city" ? (g => `${esc(g[2][0].toUpperCase() + g[2].slice(1))}, <span class="zh" lang="zh-Hant">${esc(g[0])}</span> <span class="py">${esc(pinyin(g[1]))}</span>.`)(greet())
+    : curTab === "awards" ? "You have " + medalCount() + " of " + BADGES.length + " medals." : "";
+  $("ltSub").innerHTML = sub; $("ltSub").classList.toggle("hide", !sub);
   $("ltTitle").textContent = TITLE[curTab];
   $("ltDone").classList.toggle("hide", curTab !== "stats");
   $("lt").dataset.tab = curTab;
 }
 function renderNet(){   // the Metro map and the island loop
   const nid = nextStation(), L1 = ST.filter(s => !s.lvl), two = areaNow() === "island";
-  $("mapCount").textContent = L1.filter(s => starsOf(s.id) > 0).length + " / " + L1.length + " stations";
+  $("mapCount").textContent = L1.filter(s => starsOf(s.id) > 0).length + " of " + L1.length + " stations";
   drawMap($("map"), L1, SEG, nid, "l1");
   $("net1").classList.toggle("hide", two); $("net2").classList.toggle("hide", !two);
   if (two) renderLoop(nid);
@@ -4813,19 +4832,19 @@ function renderToday(){
   if (due) tiles.push(`<button class="tdt" id="goReview">${tdIcon("review")}<b class="num">${due}</b><span>${due === 1 ? "review due" : "reviews due"}</span></button>`);
   if (sd.length) tiles.push(`<button class="tdt" id="tdStory">${tdIcon("story")}<b>Read again</b><span>${sd.length === 1 ? esc(STORY[sd[0]].en) : sd.length + " stories are due"}</span></button>`);
   if (c) { const rl = cityReadyLm()[0], ru = cityReadyUp()[0], can = !!(rl || ru), L = rl ? cityLv(rl.id) : 0;
-    tiles.push(`<button class="tdt${can ? " hot" : ""}" id="tdCity">${tdIcon("city")}<b class="num">${rl ? (L ? "Upgrade" : "Build") : ru ? "Upgrade" : fmtC(c.bal)}</b><span>${rl ? esc(rl.en) + (L ? " can go to level " + (L + 1) : " is within reach") : ru ? esc(ru.en) + " is ready in the depot" : "fares · " + (c.q > 0 ? c.q + " waiting at the counter" : cityRun() ? "the line is running" : "the line is waiting")}</span></button>`); }
+    tiles.push(`<button class="tdt${can ? " hot" : ""}" id="tdCity">${tdIcon("city")}<b class="num">${rl ? (L ? "Upgrade" : "Build") : ru ? "Upgrade" : fmtC(c.bal)}</b><span>${rl ? esc(rl.en) + (L ? " can go to level " + (L + 1) : " is within reach") : ru ? esc(ru.en) + " is ready in the depot" : "fares. " + (c.q > 0 ? c.q + " more wait at the counter." : cityRun() ? "The line is running." : "The line is waiting.")}</span></button>`); }
   $("tdBody").innerHTML = `
     <section class="pass" style="--zc:${L.c}">
       <span class="passno num" aria-hidden="true">${fin ? "" : Z.n}</span>
-      <button class="passzone" id="tdZones" aria-label="${fin ? "Journey complete" : "Zone " + Z.n + " of " + ZONES.length}. Show all zones"><span class="eyebrow">${fin ? "Journey complete" : "Zone " + Z.n + " of " + ZONES.length}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5.500 l6.500,6.500 l-6.500,6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <h2>${fin ? "Every zone cleared" : esc(Z.name)}</h2>
       <p>${fin ? "What is left are stars and crowns. Your reviews keep everything fresh." : esc(Z.goal)}</p>
+      <button class="passzone" id="tdZones" aria-label="${fin ? "Journey complete" : "Zone " + Z.n + " of " + ZONES.length}. Show all zones">${fin ? "See the whole journey" : "Zone " + Z.n + " of " + ZONES.length}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5.500 l6.500,6.500 l-6.500,6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="zline" role="group" aria-label="Stops of this zone">${Z.all.map(stop).join("")}</div>
-      <div class="passnext"><span class="linetag"><i class="dot" style="background:${L.c}"></i>${esc(L.name)} · ${esc(n.code)}</span><b>${esc(stName(nid))}</b></div>
+      <div class="passnext"><b>${esc(stName(nid))}</b><span class="linetag"><i class="dot" style="background:${L.c}"></i>${esc(L.name)}, station ${esc(n.code)}</span></div>
       <button class="btn primary" id="goNext">${fresh ? "Start" : starsOf(nid) ? "Ride again" : "Continue"}</button>
     </section>
     ${tiles.length ? `<div class="tdgrid n${tiles.length}">${tiles.join("")}</div>` : ""}
-    <div class="tdgoal">${ringSvg(got / state.goal)}<div><b class="num">${got} / ${state.goal} XP today</b><span>${got >= state.goal ? "Daily goal reached." : fresh ? "A first ride takes about three minutes." : (state.goal - got) + " XP to go."}${st > 1 ? " " + st + " days in a row." : ""}</span></div></div>`;
+    <div class="tdgoal">${ringSvg(got / state.goal)}<div><b class="num">${got} of ${state.goal} XP today</b><span>${got >= state.goal ? "Daily goal reached." : fresh ? "A first ride takes about three minutes." : (state.goal - got) + " XP to go."}${st > 1 ? " " + st + " days in a row." : ""}</span></div></div>`;
   renderSecret();
 }
 $("viewToday").addEventListener("click", e => {
@@ -4845,16 +4864,16 @@ function openZones(){
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="All zones">
     <h3>Your journey</h3><p>${ZONES.length} zones. A zone opens when every stop of the one before has a star, so each step builds on the last.</p>
     <ol class="zlist">${ZONES.map(z => { const d = z.ids.filter(id => starsOf(id) > 0).length, k = z.n < zn ? "done" : z.n === zn ? "cur" : "lock";
-      return `<li class="${k}"><i class="num">${k === "done" ? CHECK : z.n}</i><div><b>${esc(z.name)}</b><span>${esc(z.goal)}</span>${z.gets ? `<em>${k === "lock" ? "Opens" : "Opened"} ${z.gets.map(g => FNAME[g]).join(" and ")}</em>` : ""}</div><small class="num">${d}/${z.ids.length}</small></li>`; }).join("")}</ol>
+      return `<li class="${k}"><i class="num">${k === "done" ? CHECK : z.n}</i><div><b>${esc(z.name)}</b><span>${esc(z.goal)}</span>${z.gets ? `<em>${k === "lock" ? "Opens" : "Opened"} ${z.gets.map(g => FNAME[g]).join(" and ")}</em>` : ""}</div><small class="num">${d} of ${z.ids.length}</small></li>`; }).join("")}</ol>
     <button class="btn line" id="shClose">Close</button></div></div>`;
   $("scrim").onclick = e => { if (e.target.id === "scrim") ov.innerHTML = ""; };
   $("shClose").onclick = () => { ov.innerHTML = ""; };
   const cur = ov.querySelector(".zlist .cur"); if (cur && cur.scrollIntoView) cur.scrollIntoView({block:"center"});
 }
 function zoneUpHtml(z1){   // on the result screen, when a ride has opened the next zone
-  if (z1 > ZONES.length) return `<div class="zup"><span class="zupno">${CHECK}</span><div><span class="eyebrow">Journey complete</span><b>Every zone cleared</b><span>All ${ZONES.length} zones are open and done.</span></div></div>`;
+  if (z1 > ZONES.length) return `<div class="zup"><span class="zupno">${CHECK}</span><div><b>Every zone cleared</b><span>All ${ZONES.length} zones are open and done.</span></div></div>`;
   const z = ZONES[z1 - 1];
-  return `<div class="zup"><span class="zupno num">${z.n}</span><div><span class="eyebrow">Zone ${z.n} is open</span><b>${esc(z.name)}</b><span>${esc(z.goal)}</span>${z.gets ? `<em>New: ${z.gets.map(g => FNAME[g]).join(" and ")}</em>` : ""}</div></div>`;
+  return `<div class="zup"><span class="zupno num">${z.n}</span><div><b>${esc(z.name)}</b><span>Zone ${z.n} is open. ${esc(z.goal)}</span>${z.gets ? `<em>New: ${z.gets.map(g => FNAME[g]).join(" and ")}</em>` : ""}</div></div>`;
 }
 function v9Hello(){   // after the saved progress has arrived: found or convert the city, hand out medals already earned, and greet returning players once
   const had = !!state.city, conv = had && state.city.v !== 9, n0 = medalCount();
@@ -4866,7 +4885,7 @@ function v9Hello(){   // after the saved progress has arrived: found or convert 
   booted = false; renderHome(); booted = true; cityTickT = Date.now(); document.body.classList.remove("wait");
   if (!old || ov.innerHTML) return;
   ov.innerHTML = `<div class="scrim" id="scrim"><div class="sheet hello" role="dialog" aria-modal="true" aria-label="What is new">
-    <span class="eyebrow">Version 9</span><h3>A city you earn</h3>
+    <h3>A city you earn</h3>
     <p>${had ? "Your city no longer earns while you are away. It grows when you learn." : c ? "You have a city now, and it only grows when you learn." : "A city opens in zone 3, and it only grows when you learn."}${mine ? " Your " + (mine === 1 ? "landmark stays" : mine + " landmarks stay") + ", at level 1, and so do your fares." : ""}</p>
     <ul class="hl">
       <li><i>${TICKET.replace("tki", "")}</i><div><b>Answers sell tickets</b><span>Every answer that is right on the first try pays fares. A finished exercise runs the line for ten minutes, and only while the app is open.</span></div></li>
